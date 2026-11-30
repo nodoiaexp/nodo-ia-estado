@@ -1,0 +1,10 @@
+# Secretos: nunca se suben
+*.env
+.env*
+*.key
+*.pem
+id_*
+nodo_ia_*
+guardian.env
+# Configuración y credenciales de Claude Code
+.claude/

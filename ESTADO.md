@@ -1,0 +1,2 @@
+# Estado de nodo-ia
+
