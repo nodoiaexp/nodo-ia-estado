@@ -39,6 +39,7 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 - Anthropic Console: organización nodo-ia, prepago, **recarga automática apagada**, tope mensual US$10. Clave `nodo-ia` solo en nodo-ia.
 - GitHub: nodoiaexp/nodo-ia-estado (privado), push con deploy key del agente.
 - Telegram: bot de nodo-ia → chat privado de Jorge.
+- Cuenta-nodo: Nu (débito) a nombre de Jorge, solo para nodo-ia desde el corte en MX$0 (2026-12-01 21:00). Sin datos bancarios en el repo.
 
 ## Decisiones vigentes
 | Fecha | Decisión |
@@ -58,13 +59,13 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 | 2026-11-30 | Secretos solo en nodo-ia (archivos 600); nunca en el chat ni en archivos del proyecto |
 | 2026-12-01 | Respaldos: diario, cifrado con age, completo (incluye secretos); copias en nodo-ia + PC Ubuntu; prueba de restauración mensual |
 | 2026-12-01 | Admin: sudo acotado por lista de scripts root sin argumentos; ampliar la lista requiere la contraseña de Jorge |
-| 2026-12-01 | Cobro: cuenta digital separada a nombre de Jorge, SPEI + CFDI para empresas, link de Mercado Pago en Hilo 05, Stripe/PayPal pospuestos, tarjeta de débito virtual solo para Console. Impuestos del ingreso = costo de nodo-ia (`COBRO.md`) |
+| 2026-12-01 | Cobro: cuenta-nodo = Nu de Jorge dedicada (corte MX$0), SPEI + CFDI para empresas, cobro con tarjeta se define en Hilo 05, PFAE sin RESICO, provisión ISR 30 % de utilidad, Stripe/PayPal pospuestos, tarjeta de débito virtual solo para Console. Impuestos del ingreso = costo de nodo-ia (`COBRO.md`) |
 | 2026-12-01 | Rutinas con cron de `agente` (sin root). Trabajo por cola `TAREAS.md`: sin tareas no se gasta. Topes US$0.20 sesión / 0.40 día / 2.50 mes, reserva US$1; modelo Haiku 5.5 |
 
 ## Finanzas (al 2026-12-01)
 - Créditos API: US$10.00 (comprados 2026-12-01, caducan 2027-12-01). Gasto: US$0.005 (prueba de sesión del Hilo 03); detalle en `GASTO-API.csv`.
 - Capital por reintegrar a Jorge: **MX$2,080.00 + US$10.00**.
-- Mano de obra de Jorge por pagar: **MX$1,429.00** (técnico guiado 6 h 33 min = MX$1,179; trámites/cuentas 1 h 30 min = MX$225).
+- Mano de obra de Jorge por pagar: **MX$1,429.00** (técnico guiado 6 h 33 min = MX$1,179; trámites/cuentas 1 h 40 min = MX$250).
 - Ingresos: MX$0. El plazo de 12 meses empieza con el primer ingreso.
 
 ## Pendientes
