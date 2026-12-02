@@ -23,7 +23,11 @@ Jorge agrega la CLABE a mano al enviar una cotización.
 
 ## Facturación e impuestos
 - Precios a empresas: **MX$ + IVA** salvo que el régimen de Jorge diga otra cosa.
-- El RFC de Jorge debe tener una actividad que cubra servicios de consultoría/desarrollo de software y venta de contenidos digitales. Si no la tiene, se actualiza antes del primer cobro.
+- Jorge tributa como **persona física con actividad empresarial y profesional** (PFAE). Es socio de INSEINH (persona moral), así que **no puede entrar a RESICO**.
+- Antes del primer CFDI hay que agregar a su RFC estas actividades: servicios de consultoría en computación y comercio al por menor por internet. Es el mismo régimen, así que no se crean declaraciones nuevas.
+- ISR: la utilidad de nodo-ia se suma a la de Jorge y paga a su tasa marginal (tarifa progresiva). **Provisión: se aparta el 30 % de la utilidad de cada mes** (ingreso menos costos deducibles con CFDI) hasta que su contador confirme la tasa real.
+- IVA: se cobra el 16 % y se entera el neto (IVA cobrado menos IVA acreditable de API, comisiones y herramientas con factura). El IVA cobrado nunca cuenta como ingreso.
+- Gastos deducibles: pedir CFDI a nombre de Jorge cuando sea posible. Anthropic factura desde el extranjero sin CFDI: se registra en LIBRO con su recibo.
 - Cada CFDI y cotización lleva: "Elaborado con asistencia de inteligencia artificial, revisado por el titular".
 - Impuestos causados por ingresos de nodo-ia son costo de nodo-ia, no de Jorge.
 
