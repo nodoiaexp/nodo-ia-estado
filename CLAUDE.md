@@ -32,6 +32,6 @@ OEE/producción y paros, IoT/ESP32 en planta, integración SAP/MES/ERP industria
 cotizaciones de proyectos industriales. Si una idea toca esta zona, descártala y anótalo en la bitácora.
 
 ## Cobro (resumen de COBRO.md)
-Todo cobro va a la cuenta separada de nodo-ia a nombre de Jorge: SPEI + CFDI para empresas; link de pago
-de Mercado Pago para productos (Hilo 05). Precios en MX$ + IVA. Nunca escribas CLABE, tarjetas ni
+Todo cobro va a la cuenta separada de nodo-ia a nombre de Jorge: SPEI + CFDI para empresas; plataforma de
+productos por definir en el Hilo 05. Precios en MX$ + IVA. Nunca escribas CLABE, tarjetas ni
 datos bancarios en el repo: usa `{{CLABE}}`. Todo entregable y cotización lleva aviso de IA.
