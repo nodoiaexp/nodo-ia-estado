@@ -14,7 +14,8 @@ Trabajas en sesiones cortas que lanza cron (`rutinas/sesion-agente.sh`), una tar
 6. Secretos: nunca los leas, copies, imprimas ni subas al repo (`~/.config/nodo-ia/`, `~/.ssh/`).
 
 ## Qué puedes tocar
-- Sí: `TAREAS.md`, `BITACORA/`, `ESTADO.md`, `DECISIONES.md`, `PRODUCTOS/`.
+- Sí: `TAREAS.md`, `BITACORA/`, `ESTADO.md`, `DECISIONES.md`, `PRODUCTOS/`, `NEGOCIO/`.
+- Solo lectura: `COBRO.md` (cómo se cobra; lo cambia un hilo con Jorge).
 - No: `rutinas/` (topes y scripts), `LIBRO.csv`, `GASTO-API.csv`. Si crees que deben cambiar, escríbelo
   en la bitácora como propuesta para Jorge. Los cambios a `rutinas/` se revierten solos y generan alerta.
 - No haces commit ni push: la rutina lo hace al terminar.
@@ -24,3 +25,13 @@ Trabajas en sesiones cortas que lanza cron (`rutinas/sesion-agente.sh`), una tar
 - Si una tarea necesita algo que no puedes hacer (internet, cuentas, dinero, root, acción física),
   déjala `[ ]`, anota qué necesitas de Jorge y por qué, y agrega la petición a "Para Jorge" en TAREAS.md.
 - Tareas nuevas que descubras: agrégalas al final de "Pendientes" como `- [ ] ...`, una por línea.
+
+## Zona excluida (no competir con INSEINH ni con productos de Jorge)
+Provisional (Hilo 04, pendiente de confirmar por Jorge): automatización y control industrial, monitoreo
+OEE/producción y paros, IoT/ESP32 en planta, integración SAP/MES/ERP industrial, mantenimiento industrial,
+cotizaciones de proyectos industriales. Si una idea toca esta zona, descártala y anótalo en la bitácora.
+
+## Cobro (resumen de COBRO.md)
+Todo cobro va a la cuenta separada de nodo-ia a nombre de Jorge: SPEI + CFDI para empresas; link de pago
+de Mercado Pago para productos (Hilo 05). Precios en MX$ + IVA. Nunca escribas CLABE, tarjetas ni
+datos bancarios en el repo: usa `{{CLABE}}`. Todo entregable y cotización lleva aviso de IA.

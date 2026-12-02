@@ -1,9 +1,9 @@
 # ESTADO — Experimento IA · nodo-ia
 
-**Última actualización:** 2026-12-01 · CIERRE del Hilo 03 (Agente y rutinas)
+**Última actualización:** 2026-12-01 · Hilo 04 (Cuentas de cobro) en curso
 
 ## Fase actual
-nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo del agente con topes de gasto, respaldo diario cifrado (restauración 30/30). Siguiente: **Hilo 04 — Cuentas de cobro** (o cargar tareas en `TAREAS.md`).
+nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo del agente con topes de gasto, respaldo diario cifrado (restauración 30/30). Hilo 04: esquema de cobro decidido (`COBRO.md`); el agente ya tiene cola de trabajo H04-1..6 en `TAREAS.md`. Falta que Jorge abra la cuenta separada y confirme su situación fiscal.
 
 ## Hardware y sistema
 - Mini PC sin ventilador, Celeron N2840 (2 núcleos), 8 GB DDR3L, mSATA de 128 GB, 2 LAN. Consumo ~10 W.
@@ -58,6 +58,7 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 | 2026-11-30 | Secretos solo en nodo-ia (archivos 600); nunca en el chat ni en archivos del proyecto |
 | 2026-12-01 | Respaldos: diario, cifrado con age, completo (incluye secretos); copias en nodo-ia + PC Ubuntu; prueba de restauración mensual |
 | 2026-12-01 | Admin: sudo acotado por lista de scripts root sin argumentos; ampliar la lista requiere la contraseña de Jorge |
+| 2026-12-01 | Cobro: cuenta digital separada a nombre de Jorge, SPEI + CFDI para empresas, link de Mercado Pago en Hilo 05, Stripe/PayPal pospuestos, tarjeta de débito virtual solo para Console. Impuestos del ingreso = costo de nodo-ia (`COBRO.md`) |
 | 2026-12-01 | Rutinas con cron de `agente` (sin root). Trabajo por cola `TAREAS.md`: sin tareas no se gasta. Topes US$0.20 sesión / 0.40 día / 2.50 mes, reserva US$1; modelo Haiku 5.5 |
 
 ## Finanzas (al 2026-12-01)
@@ -67,7 +68,7 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 - Ingresos: MX$0. El plazo de 12 meses empieza con el primer ingreso.
 
 ## Pendientes
-1. Hilo 04: cuentas de cobro. Hasta entonces el agente no tiene tareas que generen ingreso.
+1. Hilo 04: Jorge abre cuenta-nodo, confirma actividad en su RFC y la zona excluida de INSEINH. Agente trabaja H04-1..6.
 2. Comprar no-break. Riesgo: el internet del módem Optimix se cae a ratos.
 3. Prueba de restauración mensual (próxima: 2027-01-01) con `prueba-restauracion.sh --fresco` desde la PC Ubuntu.
 4. Verificar el teclado latinoamericano en consola física (solo si algún día se conecta monitor).
