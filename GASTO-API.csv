@@ -1,2 +1,3 @@
 fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-01,20:23,previo: prueba de conexion (Hilo 01),claude-haiku-5-5,1,0.000008,success
+2026-12-01,20:41,Prueba de rutina (Hilo 03): lee ESTADO.md y escribe en la bitácora de hoy un re,claude-haiku-5-5,5,0.004917,success
