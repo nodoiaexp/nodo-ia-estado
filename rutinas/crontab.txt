@@ -1,0 +1,12 @@
+# crontab del usuario agente — rutinas de nodo-ia (Hilo 03). Hora: America/Mexico_City.
+# Fuente versionada en ~/nodo/rutinas/crontab.txt; se instala con: crontab ~/nodo/rutinas/crontab.txt
+SHELL=/bin/bash
+MAILTO=""
+# Reporte diario: sale a las 08:00; si hubo apagón, sale en la primera hora en que el nodo esté vivo (hasta 22:00)
+0 8-22 * * * $HOME/nodo/rutinas/reporte-diario.sh --si-falta
+# Sesiones de trabajo (solo si hay tareas en TAREAS.md y presupuesto)
+0 10,16 * * * $HOME/nodo/rutinas/sesion-agente.sh
+# Cola de avisos atrasados + latido, cada 15 min
+*/15 * * * * $HOME/nodo/rutinas/vaciar-cola.sh
+# Aviso de arranque (apagón)
+@reboot $HOME/nodo/rutinas/aviso-arranque.sh
