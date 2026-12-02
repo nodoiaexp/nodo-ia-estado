@@ -7,3 +7,4 @@ fecha,concepto,categoria,moneda,monto,afecta_caja,comprobante
 2026-12-01,Mano de obra Jorge: tramites/cuentas 15 min (deposito y tope) x MX$150,mano_obra_por_pagar,MXN,37.50,no,hilo-01
 2026-12-01,Mano de obra Jorge Hilo 02: tecnico guiado 15 min (minimo; instalar respaldos con su contrasena) x MX$180,mano_obra_por_pagar,MXN,45.00,no,hilo-02
 2026-12-01,Ajuste Hilo 02: Jorge cobra tiempo real (1 min x MX$180/h = MX$3); se revierte el exceso del minimo de 15 min,mano_obra_por_pagar,MXN,-42.00,no,hilo-02
+2026-12-01,Mano de obra Jorge Hilo 03: tecnico guiado 2 min (instalador root de rutinas) x MX$180/h,mano_obra_por_pagar,MXN,6.00,no,hilo-03

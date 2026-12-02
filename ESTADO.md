@@ -1,13 +1,13 @@
 # ESTADO — Experimento IA · nodo-ia
 
-**Última actualización:** 2026-12-01 · CIERRE del Hilo 02 (Respaldos)
+**Última actualización:** 2026-12-01 · CIERRE del Hilo 03 (Agente y rutinas)
 
 ## Fase actual
-nodo-ia instalado, endurecido y estable 24/7, con respaldo diario cifrado y prueba de restauración aprobada (30/30). Siguiente: **Hilo 03 — Agente y rutinas**.
+nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo del agente con topes de gasto, respaldo diario cifrado (restauración 30/30). Siguiente: **Hilo 04 — Cuentas de cobro** (o cargar tareas en `TAREAS.md`).
 
 ## Hardware y sistema
 - Mini PC sin ventilador, Celeron N2840 (2 núcleos), 8 GB DDR3L, mSATA de 128 GB, 2 LAN. Consumo ~10 W.
-- Debian 13.8 amd64 sin escritorio. IP fija por reserva DHCP: **192.168.100.50** (enp1s0, puerto LAN 1).
+- Debian 13.8 amd64 sin escritorio. IP fija por reserva DHCP: **192.168.100.50** (enp1s0, puerto LAN 1). Zona horaria America/Mexico_City (desde 2026-12-01; antes America/Chicago).
 - BIOS: Restore AC Power Loss = Power On (vuelve a prender solo tras un apagón).
 - Temperaturas: reposo 31 °C; máximo 38 °C con 10 min de carga total. SSD 40 °C.
 - SMART: PASSED; atributos 5/197/198/199 en 0.
@@ -21,6 +21,18 @@ nodo-ia instalado, endurecido y estable 24/7, con respaldo diario cifrado y prue
 - Respaldo diario 03:30 cifrado con age (llave privada solo en la PC Ubuntu): /etc, /usr/local, homes, paquetes, repo (bundle). 7 diarios + 4 domingos en nodo-ia; copia en la PC Ubuntu (35 días); GitHub como 3.ª copia del repo. Procedimiento: `RESTAURAR.md`.
 - Sudo acotado: sin contraseña solo `respaldo-nodo` y `manifiesto-nodo` (root, sin argumentos) y actuar como `agente`; lo demás pide la contraseña de operador (Jorge).
 - Usuario `agente` sin sudo y sin contraseña. Claude Code (canal stable, sin autoactualización; se actualiza en la revisión semanal).
+
+## Rutinas del agente (crontab de `agente`, fuente en `rutinas/crontab.txt`)
+| Hora | Rutina | Costo API |
+|---|---|---|
+| 08:00 (o la primera hora viva hasta 22:00) | `reporte-diario.sh`: equipo, temperatura, disco, guardián, SMART, **antigüedad del último respaldo**, gasto de API ayer/mes/saldo, tareas, push | 0 |
+| 10:00 y 16:00 | `sesion-agente.sh`: toma la primera tarea `- [ ]` de `TAREAS.md`; sin tareas no corre | según tarea |
+| cada 15 min | `vaciar-cola.sh`: reenvía avisos que no salieron por falta de internet; deja latido | 0 |
+| al arrancar | `aviso-arranque.sh`: avisa reinicio y cuánto duró el apagón | 0 |
+
+- Topes (`rutinas/topes.env`): sesión US$0.20 · día US$0.40 · mes US$2.50 · reserva mínima US$1.00 · alerta al 80 % del mes. Modelo `claude-haiku-5-5`, 40 turnos, 30 min. Antes de gastar revisa calor, saldo, topes e internet; una sesión a la vez.
+- Gasto por sesión en `GASTO-API.csv` (si se corta sin dato, se anota el tope completo). La Console sigue como tope duro (US$10/mes, sin recarga).
+- Permisos de la sesión: leer/editar el repo; sin web; sin tocar `rutinas/`, `LIBRO.csv`, `GASTO-API.csv` (si cambia `rutinas/`, se revierte y avisa). Commit y push los hace la rutina. Reglas del agente: `CLAUDE.md`.
 
 ## Cuentas del experimento (sin secretos)
 - Correo: nodoiaexp@gmail.com (verificación en 2 pasos).
@@ -46,15 +58,16 @@ nodo-ia instalado, endurecido y estable 24/7, con respaldo diario cifrado y prue
 | 2026-11-30 | Secretos solo en nodo-ia (archivos 600); nunca en el chat ni en archivos del proyecto |
 | 2026-12-01 | Respaldos: diario, cifrado con age, completo (incluye secretos); copias en nodo-ia + PC Ubuntu; prueba de restauración mensual |
 | 2026-12-01 | Admin: sudo acotado por lista de scripts root sin argumentos; ampliar la lista requiere la contraseña de Jorge |
+| 2026-12-01 | Rutinas con cron de `agente` (sin root). Trabajo por cola `TAREAS.md`: sin tareas no se gasta. Topes US$0.20 sesión / 0.40 día / 2.50 mes, reserva US$1; modelo Haiku 5.5 |
 
 ## Finanzas (al 2026-12-01)
-- Créditos API: US$10.00 (comprados 2026-12-01, caducan 2027-12-01). Gasto: < US$0.01.
+- Créditos API: US$10.00 (comprados 2026-12-01, caducan 2027-12-01). Gasto: US$0.005 (prueba de sesión del Hilo 03); detalle en `GASTO-API.csv`.
 - Capital por reintegrar a Jorge: **MX$2,080.00 + US$10.00**.
-- Mano de obra de Jorge por pagar: **MX$1,398.00** (técnico guiado 6 h 31 min = MX$1,173; trámites/cuentas 1 h 30 min = MX$225).
+- Mano de obra de Jorge por pagar: **MX$1,404.00** (técnico guiado 6 h 33 min = MX$1,179; trámites/cuentas 1 h 30 min = MX$225).
 - Ingresos: MX$0. El plazo de 12 meses empieza con el primer ingreso.
 
 ## Pendientes
-1. Hilo 03: rutinas del agente (temporizadores, topes por sesión, reporte diario por Telegram).
+1. Hilo 04: cuentas de cobro. Hasta entonces el agente no tiene tareas que generen ingreso.
 2. Comprar no-break. Riesgo: el internet del módem Optimix se cae a ratos.
 3. Prueba de restauración mensual (próxima: 2027-01-01) con `prueba-restauracion.sh --fresco` desde la PC Ubuntu.
 4. Verificar el teclado latinoamericano en consola física (solo si algún día se conecta monitor).

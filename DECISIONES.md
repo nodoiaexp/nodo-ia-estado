@@ -6,3 +6,4 @@
 | 2026-12-01 | Respaldo diario cifrado con age (completo, incluye secretos); copias en nodo-ia y PC Ubuntu; GitHub como 3a copia del repo; prueba de restauracion mensual. | Recuperar el nodo sin rehacer cuentas; la llave privada nunca esta en nodo-ia |
 | 2026-12-01 | Sudo acotado: sin contrasena solo scripts root concretos sin argumentos y actuar como agente; ampliar requiere la contrasena de Jorge. | Admin cotidiano sin exponer root |
 | 2026-12-01 | Mano de obra de Jorge por tiempo real (por minuto), sin mínimo de 15 min. Tarifas por hora sin cambio. | Decisión de Jorge |
+| 2026-12-01 | Rutinas del agente por cron de agente; trabajo solo por cola TAREAS.md; topes US$0.20 sesión, 0.40 día, 2.50 mes, reserva US$1; modelo Haiku 5.5. | Operar sin gastar de más con US$10 de saldo y sin ingresos |
