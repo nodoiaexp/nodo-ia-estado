@@ -27,7 +27,7 @@ Trabajas en sesiones cortas que lanza cron (`rutinas/sesion-agente.sh`), una tar
 - Tareas nuevas que descubras: agrégalas al final de "Pendientes" como `- [ ] ...`, una por línea.
 
 ## Zona excluida (no competir con INSEINH ni con productos de Jorge)
-Provisional (Hilo 04, pendiente de confirmar por Jorge): automatización y control industrial, monitoreo
+Confirmada por Jorge (2026-12-01): automatización y control industrial, monitoreo
 OEE/producción y paros, IoT/ESP32 en planta, integración SAP/MES/ERP industrial, mantenimiento industrial,
 cotizaciones de proyectos industriales. Si una idea toca esta zona, descártala y anótalo en la bitácora.
 

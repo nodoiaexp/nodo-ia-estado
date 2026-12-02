@@ -68,7 +68,7 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 - Ingresos: MX$0. El plazo de 12 meses empieza con el primer ingreso.
 
 ## Pendientes
-1. Hilo 04: Jorge abre cuenta-nodo, confirma actividad en su RFC y la zona excluida de INSEINH. Agente trabaja H04-1..6.
+1. Hilo 04: Jorge abre cuenta-nodo, alta de actividad SAT diferida al Hilo 05 (falta: régimen actual y si es socio de persona moral). Zona INSEINH confirmada. Agente trabaja H04-1..6.
 2. Comprar no-break. Riesgo: el internet del módem Optimix se cae a ratos.
 3. Prueba de restauración mensual (próxima: 2027-01-01) con `prueba-restauracion.sh --fresco` desde la PC Ubuntu.
 4. Verificar el teclado latinoamericano en consola física (solo si algún día se conecta monitor).
