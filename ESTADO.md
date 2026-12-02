@@ -37,7 +37,7 @@ nodo-ia instalado, endurecido y estable 24/7, con respaldo diario cifrado y prue
 | 2026-11-29 | Capital por reintegrar: equipo MX$2,080 + semilla US$10 + futuras aportaciones |
 | 2026-11-29 | Orden de pago de cada ingreso: 1) costos del mes, 2) mano de obra de Jorge, 3) del sobrante 60 % reintegro / 40 % reserva |
 | 2026-11-29 | Plazo de reintegro: 12 meses desde el primer ingreso |
-| 2026-11-29 | Mano de obra de Jorge como servicio (MX$/h, mínimo 15 min): físico simple 100, técnico guiado 180, trámites/cuentas 150. Se cotiza antes; si no hay saldo, cuenta por pagar |
+| 2026-11-29 | Mano de obra de Jorge como servicio (MX$/h; desde 2026-12-01 por tiempo real, sin mínimo): físico simple 100, técnico guiado 180, trámites/cuentas 150. Se cotiza antes; si no hay saldo, cuenta por pagar |
 | 2026-11-29 | Límites térmicos: 80 °C pausa, 90 °C apagado; prueba de estrés de 10 min máximo |
 | 2026-11-29 | Estrategia: servicios y productos técnicos en español, priorizando servicios a la medida; no competir con INSEINH |
 | 2026-11-29 | Escalar solo con reserva ≥3 meses, 3 meses seguidos con ingreso > costo y compra ≤50 % del fondo |
@@ -50,7 +50,7 @@ nodo-ia instalado, endurecido y estable 24/7, con respaldo diario cifrado y prue
 ## Finanzas (al 2026-12-01)
 - Créditos API: US$10.00 (comprados 2026-12-01, caducan 2027-12-01). Gasto: < US$0.01.
 - Capital por reintegrar a Jorge: **MX$2,080.00 + US$10.00**.
-- Mano de obra de Jorge por pagar: **MX$1,440.00** (técnico guiado 6 h 45 min = MX$1,215; trámites/cuentas 1 h 30 min = MX$225).
+- Mano de obra de Jorge por pagar: **MX$1,398.00** (técnico guiado 6 h 31 min = MX$1,173; trámites/cuentas 1 h 30 min = MX$225).
 - Ingresos: MX$0. El plazo de 12 meses empieza con el primer ingreso.
 
 ## Pendientes
