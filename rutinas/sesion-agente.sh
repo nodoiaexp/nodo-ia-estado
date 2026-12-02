@@ -53,6 +53,7 @@ TURNOS=$(jq -r '.num_turns // 0' <<< "$SALIDA" 2>/dev/null)
 RES=$(jq -r '.subtype // "sin_json"' <<< "$SALIDA" 2>/dev/null); RES=${RES:-sin_json}
 [ "$RC" = 124 ] && RES="corte_tiempo"
 [ -n "$COSTO" ] || { COSTO=$TOPE; RES="$RES(estimado)"; }
+COSTO=$(printf "%.4f" "$COSTO")                       # 4 decimales para mensajes y commits
 TAREA_CSV=$(tr -d ',"\n' <<< "$TAREA" | cut -c1-80)    # sin comas para no romper el CSV
 printf '%s,%s,%s,%s,%s,%.6f,%s\n' "$HOY" "$INICIO" "$TAREA_CSV" "$MODELO" "${TURNOS:-0}" "$COSTO" "$RES" >> "$GASTO"
 jq -r '.result // empty' <<< "$SALIDA" 2>/dev/null | tail -c 3000 > "$EST/ultima-sesion.txt"   # respuesta final, para revisar
