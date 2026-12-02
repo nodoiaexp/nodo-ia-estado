@@ -11,5 +11,5 @@
 | 2026-12-01 | Impuestos, retenciones y comisiones causados por ingresos de nodo-ia son costo del mes de nodo-ia (paso 1 del orden de pago). | Jorge no debe pagar de su bolsa impuestos del experimento |
 | 2026-12-01 | Zona excluida por INSEINH: automatización/OEE/IoT industrial, SAP/MES, mantenimiento industrial. | Regla 4; confirmada por Jorge |
 | 2026-12-01 | Primera cola de trabajo H04-1..6 (catálogo, ranking, cotización, legal, presentación, calculadoras): ~3 días, ≤US$1.20. | Preparar la venta sin gastar dinero de Jorge |
-| 2026-12-01 | Cuenta-nodo = Klar nueva (débito, correo nodoiaexp); Mercado Pago y Nu personales de Jorge descartados. | Separación contable |
+| 2026-12-01 | Cuenta-nodo = Nu existente de Jorge, vaciada y dedicada solo a nodo-ia desde el corte a saldo 0 (Jorge ya tiene MP en uso y Klar). Tarjeta de débito Nu solo para Console/herramientas. | Mercado Pago y Klar ya ocupados; la Nu casi no se usaba |
 | 2026-12-01 | No usar la Nu personal de Jorge como cuenta-nodo (mezcla movimientos). Alta de actividades en el SAT se difiere al Hilo 05 (cliente a la vista) para no generar declaraciones mensuales en ceros. | Separación contable y ahorro de tiempo de Jorge |

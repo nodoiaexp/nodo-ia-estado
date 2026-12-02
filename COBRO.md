@@ -7,7 +7,7 @@ Jorge agrega la CLABE a mano al enviar una cotización.
 | Pieza | Decisión | Costo |
 |---|---|---|
 | Titular | Jorge, persona física, con su RFC (todo ingreso es legalmente suyo) | — |
-| Cuenta de cobro | **Cuenta Klar (débito) a nombre de Jorge, correo nodoiaexp, solo para nodo-ia** ("cuenta-nodo"). Jorge ya usa Mercado Pago y Nu personales: no se mezclan | 0 apertura, 0 mensualidad |
+| Cuenta de cobro | **Cuenta Nu (débito) de Jorge, dedicada solo a nodo-ia desde que queda en saldo 0** ("cuenta-nodo"). Jorge ya tiene Mercado Pago (en uso) y Klar (crédito); la Nu casi no la usaba. Movimientos anteriores al corte no son de nodo-ia | 0 apertura, 0 mensualidad |
 | Cobro a empresas (servicios) | **Transferencia SPEI** a la CLABE de cuenta-nodo + CFDI desde el portal gratuito del SAT. Anticipo 50 % / 50 % contra entrega | 0 % |
 | Cobro con tarjeta (personas, productos) | Plataforma por definir en el Hilo 05 (Mercado Pago queda descartado: es la cuenta personal de Jorge); debe depositar a cuenta-nodo | ~3.49 % + MX$4 + IVA (al instante); 2.95 % + MX$4 a 30 días; más retenciones de plataforma (2.5 % ISR + 8 % IVA con RFC; ~20 % sin RFC) |
 | Stripe / PayPal | **Pospuestos**: se abren solo con el primer cliente extranjero o producto en USD | — |
