@@ -24,6 +24,7 @@ Trabajas en sesiones cortas que lanza cron (`rutinas/sesion-agente.sh`), una tar
 - Lee solo lo necesario para la tarea. Escribe en español, técnico y compacto.
 - Si una tarea necesita algo que no puedes hacer (internet, cuentas, dinero, root, acción física),
   déjala `[ ]`, anota qué necesitas de Jorge y por qué, y agrega la petición a "Para Jorge" en TAREAS.md.
+- Dudas, incoherencias o propuestas para el coordinador: agrégalas como `- [ ] ...` en "Para coordinador" de TAREAS.md.
 - Tareas nuevas que descubras: agrégalas al final de "Pendientes" como `- [ ] ...`, una por línea.
 
 ## Zona excluida (no competir con INSEINH ni con productos de Jorge)

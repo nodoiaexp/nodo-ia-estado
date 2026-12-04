@@ -1,5 +1,6 @@
 #!/bin/bash
-# reporte-diario.sh — reporte diario de nodo-ia por Telegram (Hilo 03). Costo de API: cero (solo bash).
+# reporte-diario.sh — reporte diario de nodo-ia por Telegram y en el repo (Hilo 03; repo desde Hilo 05). Costo de API: cero.
+# Además de Telegram, agrega el reporte a REPORTES/AAAA-MM.md y lo sube a GitHub (lo leen los hilos y el coordinador).
 # Cron lo llama cada hora de 08 a 22 con --si-falta: solo envía si hoy aún no salió (cubre apagones).
 # Sin argumentos lo envía siempre (prueba manual).
 set -uo pipefail                                      # sin -e: un dato que falle no debe tumbar el reporte
@@ -47,6 +48,7 @@ awk -v s="$SALDO" -v r="$RESERVA_MIN_USD" 'BEGIN {exit !(s<r)}' && AVISOS+=("sal
 PEND=$(pendientes | wc -l)                            # tareas sin hacer
 PJ=$(awk '/^## /{sec=$0} sec=="## Para Jorge" && /^- \[ \]/' "$TAREAS" 2>/dev/null | wc -l)   # peticiones a Jorge
 [ "$PJ" = 0 ] || AVISOS+=("$PJ peticiones para Jorge en TAREAS.md")
+PC=$(awk '/^## /{sec=$0} sec=="## Para coordinador" && /^- \[ \]/' "$TAREAS" 2>/dev/null | wc -l)   # notas para el coordinador
 ADELANTE=$(git -C "$REPO" rev-list --count '@{u}..HEAD' 2>/dev/null || echo "?")   # commits sin subir
 [ "$ADELANTE" = 0 ] || AVISOS+=("repo con $ADELANTE commits sin subir a GitHub")
 ULT=$(git -C "$REPO" log -1 --date=format:'%d/%m %H:%M' --format='%cd: %s' 2>/dev/null | cut -c1-70)
@@ -57,7 +59,7 @@ MSG="[nodo-ia] Reporte $HOY $(date +%H:%M)
 Equipo: encendido $UP · CPU $T °C · disco $DISCO % · RAM libre $RAM GB · guardián $GUARD · SMART $SMART_TXT
 Respaldo: $RESP
 API: ayer US\$$G_AYER ($N_AYER sesiones) · mes US\$$G_MES de $TOPE_MES_USD ($PCT %) · saldo est. US\$$SALDO
-Agente: $PEND tareas pendientes · último commit $ULT"
+Agente: $PEND tareas pendientes · $PC notas para coordinador · último commit $ULT"
 [ "$EN_COLA" = 0 ] || MSG="$MSG
 ($EN_COLA avisos atrasados en cola; salen enseguida)"
 if [ "${#AVISOS[@]}" -eq 0 ]; then MSG="$MSG
@@ -67,5 +69,15 @@ Sin alertas."; else MSG="$MSG
 vaciar_cola || true                                   # primero lo atrasado, en orden
 avisar "$MSG"                                         # envía o encola
 touch "$MARCA"                                        # hoy ya no se repite
+
+# --- Copia en el repo: REPORTES/AAAA-MM.md (un archivo por mes, el más nuevo abajo) ---
+(
+    flock -w 120 9 || { log "repo ocupado: reporte no escrito en el repo"; exit 0; }   # no chocar con una sesión
+    mkdir -p "$REPO/REPORTES"; RF="$REPO/REPORTES/$(date +%Y-%m).md"
+    [ -s "$RF" ] || printf '# Reportes diarios de nodo-ia · %s\n\nLos escribe `rutinas/reporte-diario.sh` (costo de API cero). Mismo texto que el Telegram.\n' "$(date +%Y-%m)" > "$RF"
+    printf '\n## %s\n```\n%s\n```\n' "$HOY" "$MSG" >> "$RF"
+    cd "$REPO" && git add REPORTES && git commit -qm "Reporte diario $HOY" -- REPORTES \
+        && for i in 1 2 3; do git push -q 2>>"$LOG" && break; sleep 30; done   # sin red: sube con la próxima
+) 9> "$EST/sesion.lock"
 find "$EST" -maxdepth 1 -name 'reporte-*' -mtime +7 -delete   # limpia marcas viejas
 log "reporte $HOY: ${#AVISOS[@]} alertas"
