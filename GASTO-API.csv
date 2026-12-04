@@ -6,3 +6,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-03,10:00,(H04-3) Cotización: crea `NEGOCIO/plantillas/cotizacion.md` (cliente alcance en,claude-haiku-5-5,8,0.006800,success
 2026-12-03,16:00,(H04-4) Legal: borradores en `NEGOCIO/legal/`: `aviso-privacidad.md` (simplifica,claude-haiku-5-5,8,0.011500,success
 2026-12-04,10:00,(H04-5) Presentación: escribe `NEGOCIO/presentacion.md`: texto de 150 palabras ,claude-haiku-5-5,12,0.011800,success
+2026-12-04,16:00,(H04-6) Calculadoras: propón en `PRODUCTOS/calculadoras-ideas.md` 3 calculadora,claude-haiku-5-5,7,0.007700,success
