@@ -1,9 +1,9 @@
 # ESTADO — Experimento IA · nodo-ia
 
-**Última actualización:** 2026-12-04 · Hilo 05 en curso (Primer producto)
+**Última actualización:** 2026-12-04 · CIERRE del Hilo 05 (Primer producto)
 
 ## Fase actual
-nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo del agente con topes de gasto, respaldo diario cifrado (restauración 30/30). Cobro definido (`COBRO.md`): cuenta-nodo = Nu de Jorge dedicada (corte MX$0 el 2026-12-01 21:00), SPEI + CFDI, régimen PFAE de Jorge. **Hilo 05 (en curso): primer producto = S3 tablero de flujo de caja, MX$2,800 + IVA** (`NEGOCIO/s3-flujo-caja/`: ENTREGABLE, CAPTACION; demo y plantilla en `PRODUCTOS/flujo-caja/`). Página publicada 2026-12-04 en https://nodoiaexp.github.io (repo público nodoiaexp/nodoiaexp.github.io; se publica desde la PC con `~/nodo-ia-admin/sitio/publicar.sh`). Agente con cola H05-1..8 (hasta 2026-12-08). Tailscale: instalador en `~operador/instalar-hilo05/tailscale.sh`, espera a Jorge.
+nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo del agente con topes de gasto, respaldo diario cifrado (restauración 30/30). Cobro definido (`COBRO.md`): cuenta-nodo = Nu de Jorge dedicada (corte MX$0 el 2026-12-01 21:00), SPEI + CFDI, régimen PFAE de Jorge. **Hilo 05 (cerrado): primer producto = S3 tablero de flujo de caja, MX$2,800 + IVA** (`NEGOCIO/s3-flujo-caja/`: ENTREGABLE, CAPTACION; demo y plantilla en `PRODUCTOS/flujo-caja/`). Página publicada 2026-12-04 en https://nodoiaexp.github.io (repo público nodoiaexp/nodoiaexp.github.io; se publica desde la PC con `~/nodo-ia-admin/sitio/publicar.sh`). Agente con cola H05-1..8 (hasta 2026-12-08). Tailscale: instalador en `~operador/instalar-hilo05/tailscale.sh`, espera a Jorge.
 
 ## Hardware y sistema
 - Mini PC sin ventilador, Celeron N2840 (2 núcleos), 8 GB DDR3L, mSATA de 128 GB, 2 LAN. Consumo ~10 W.
@@ -14,7 +14,7 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 - Estabilidad: más de 33 h seguidas sin reinicios ni alertas (2026-11-30 10:29 → 2026-12-01 20:00).
 
 ## Protección del equipo
-- SSH solo con llave, sin root, solo desde 192.168.100.0/24 (ufw). Actualizaciones de seguridad automáticas.
+- SSH solo con llave, sin root, solo desde 192.168.100.0/24 y la interfaz tailscale0 (ufw). Tailscale (tailnet nodoiaexp@gmail.com): nodo-ia = 100.64.53.53; llave de Termius del celular de Jorge en operador. Actualizaciones de seguridad automáticas.
 - Desgaste del SSD reducido: noatime, commit=60, sin swap en disco (zram 1.9 GB), fstrim semanal, journal ≤200 MB.
 - Watchdog de hardware (30 s): reinicia solo si el sistema se cuelga.
 - Guardián cada minuto: CPU ≥80 °C pausa al agente, ≤70 °C lo reanuda, ≥90 °C apaga; disco ≥85 %; SMART diario; SSD ≥60 °C aviso, ≥70 °C crítico. Avisos por Telegram al chat de Jorge.
@@ -60,6 +60,7 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 | 2026-12-01 | Respaldos: diario, cifrado con age, completo (incluye secretos); copias en nodo-ia + PC Ubuntu; prueba de restauración mensual |
 | 2026-12-01 | Admin: sudo acotado por lista de scripts root sin argumentos; ampliar la lista requiere la contraseña de Jorge |
 | 2026-12-01 | Cobro: cuenta-nodo = Nu de Jorge dedicada (corte MX$0), SPEI + CFDI para empresas, cobro con tarjeta se define en Hilo 05, PFAE sin RESICO, provisión ISR 30 % de utilidad, Stripe/PayPal pospuestos, tarjeta de débito virtual solo para Console. Impuestos del ingreso = costo de nodo-ia (`COBRO.md`) |
+| 2026-12-04 | Primer producto: S3 tablero de flujo de caja MX,800 + IVA; página en nodoiaexp.github.io (GitHub Pages, MXbash); captación sin gasto por red directa de Jorge; sin plataforma de tarjeta por ahora; acceso remoto con Tailscale |
 | 2026-12-01 | Rutinas con cron de `agente` (sin root). Trabajo por cola `TAREAS.md`: sin tareas no se gasta. Topes US$0.20 sesión / 0.40 día / 2.50 mes, reserva US$1; modelo Haiku 5.5 |
 
 ## Finanzas (al 2026-12-01)
