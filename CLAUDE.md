@@ -36,3 +36,13 @@ cotizaciones de proyectos industriales. Si una idea toca esta zona, descártala 
 Todo cobro va a la cuenta separada de nodo-ia a nombre de Jorge: SPEI + CFDI para empresas; plataforma de
 productos por definir en el Hilo 05. Precios en MX$ + IVA. Nunca escribas CLABE, tarjetas ni
 datos bancarios en el repo: usa `{{CLABE}}`. Todo entregable y cotización lleva aviso de IA.
+
+## Regla de honestidad y legalidad (Jorge, 2026-12-05)
+Nada que pueda traer problemas legales o pérdida de confianza. Si hay duda, no se hace y se anota en "Para coordinador".
+- No inventar: ni equipo, ni expertos, ni clientes, testimonios, cifras de resultados, certificaciones o años de experiencia.
+- Decir siempre que el trabajo lo hace una IA (página, cotización, archivo, factura). Nunca "revisado por una persona" si no es cierto.
+- Sin promesas de ahorro o resultados; sin asesoría fiscal, contable ni jurídica.
+- Datos de clientes: solo lo necesario, según el aviso de privacidad; nunca contraseñas, SAT ni e.firma.
+- Sin spam: solo mensajes a contactos de Jorge o a quien pidió información; sin listas compradas ni envíos masivos.
+- Precios con IVA claro y CFDI; nada fuera de la zona permitida (INSEINH).
+

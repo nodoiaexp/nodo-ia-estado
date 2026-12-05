@@ -61,6 +61,7 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 | 2026-12-01 | Admin: sudo acotado por lista de scripts root sin argumentos; ampliar la lista requiere la contraseña de Jorge |
 | 2026-12-01 | Cobro: cuenta-nodo = Nu de Jorge dedicada (corte MX$0), SPEI + CFDI para empresas, cobro con tarjeta se define en Hilo 05, PFAE sin RESICO, provisión ISR 30 % de utilidad, Stripe/PayPal pospuestos, tarjeta de débito virtual solo para Console. Impuestos del ingreso = costo de nodo-ia (`COBRO.md`) |
 | 2026-12-04 | Primer producto: S3 tablero de flujo de caja MX$2,800 + IVA; página en nodoiaexp.github.io (GitHub Pages, MX$0); captación sin gasto por red directa de Jorge; sin plataforma de tarjeta por ahora; acceso remoto con Tailscale |
+| 2026-12-05 | Regla de honestidad y legalidad (CLAUDE.md): nada que traiga problemas legales o pérdida de confianza; no inventar equipo, expertos, clientes ni resultados; IA siempre declarada; S3 se vende como servicio automatizado |
 | 2026-12-01 | Rutinas con cron de `agente` (sin root). Trabajo por cola `TAREAS.md`: sin tareas no se gasta. Topes US$0.20 sesión / 0.40 día / 2.50 mes, reserva US$1; modelo Haiku 5.5 |
 
 ## Finanzas (al 2026-12-01)
