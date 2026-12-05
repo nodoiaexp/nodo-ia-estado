@@ -1,6 +1,6 @@
 <title>Tablero de Flujo de Caja</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Tablero de flujo de caja a 12 meses para pymes mexicanas, armado con tus datos en Excel o Google Sheets. MX$2,800 + IVA.">
+<meta name="description" content="Archivo de Excel con las entradas y salidas de tu negocio a 12 meses y un semáforo que avisa qué mes le va a faltar dinero. MX$2,800 + IVA, en 3 días hábiles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -82,42 +82,48 @@ footer a, .nota a { color: var(--azul) }
   </header>
 
   <section class="hero" aria-labelledby="t1">
-    <h1 id="t1">¿Te va a alcanzar el dinero en abril?</h1>
-    <p class="sub">Armamos tu tablero de flujo de caja a 12 meses con tus números reales. Ves mes por mes cuánto entra, cuánto sale y en qué mes el saldo baja de lo que necesitas para dormir tranquilo.</p>
+    <h1 id="t1">Entérate hoy de qué mes le va a faltar dinero a tu negocio</h1>
+    <p class="sub"><strong>Qué es:</strong> un archivo de Excel (abre también en Google Sheets) con lo que entra y lo que sale de tu negocio, mes por mes, durante los próximos 12 meses. Un semáforo pinta cada mes de verde, amarillo o rojo. Lo armamos con tus números en 3 días hábiles por <strong>MX$2,800 + IVA</strong>, pago único.</p>
     <div class="cta">
       <a class="boton" href="#precio">Ver precio y cómo pedirlo</a>
-      <a class="boton sec" href="#plantilla">Plantilla gratis</a>
+      <a class="boton sec" href="#ejemplo">Ver un ejemplo</a>
     </div>
 
-    <div class="hoja" aria-label="Ejemplo de tablero con datos ficticios">
-      <div class="hoja-cab"><strong>Papelería y Regalos La Esquina · ejemplo con datos ficticios</strong><span>MX$ · ene–dic 2027</span></div>
+    <div class="hoja" id="ejemplo" aria-label="Ejemplo de tablero con datos ficticios">
+      <div class="hoja-cab"><strong>Ejemplo: Taquería El Fogón (negocio y cifras ficticios)</strong><span>miles de MX$ · ene–dic 2027</span></div>
+      <p><strong>La situación.</strong> Don Ramiro vende unos $150 mil al mes en enero y febrero y hasta $210 mil en diciembre. Cada mes paga carne, tortilla y verdura (cerca de 45 % de lo que vende), más $85 mil fijos de renta, sueldos de 4 personas, gas y luz. Empieza el año con $45 mil en el banco y quiere tener siempre al menos $25 mil de colchón. En marzo piensa comprar un refrigerador nuevo de contado: $48 mil.</p>
+      <div class="tabla-wrap">
+        <table class="sem">
+          <thead><tr><th></th><th>ene</th><th>feb</th><th>mar</th><th>abr</th><th>may</th><th>jun</th><th>jul</th><th>ago</th><th>sep</th><th>oct</th><th>nov</th><th>dic</th></tr></thead>
+          <tbody>
+            <tr><td>Entradas (ventas)</td><td>150</td><td>148</td><td>165</td><td>175</td><td>180</td><td>170</td><td>175</td><td>172</td><td>185</td><td>178</td><td>182</td><td>210</td></tr>
+            <tr><td>Salidas</td><td>152</td><td>152</td><td><strong>207</strong></td><td>164</td><td>166</td><td>162</td><td>164</td><td>162</td><td>168</td><td>165</td><td>167</td><td>210</td></tr>
+            <tr><td>Saldo en el banco</td><td>43</td><td>39</td><td><strong>−3</strong></td><td>8</td><td>22</td><td>30</td><td>41</td><td>51</td><td>68</td><td>81</td><td>96</td><td>96</td></tr>
+            <tr><td>Semáforo</td><td><span class="pill ok">verde</span></td><td><span class="pill ok">verde</span></td><td><span class="pill neg">ROJO</span></td><td><span class="pill bajo">amarillo</span></td><td><span class="pill bajo">amarillo</span></td><td><span class="pill ok">verde</span></td><td><span class="pill ok">verde</span></td><td><span class="pill ok">verde</span></td><td><span class="pill ok">verde</span></td><td><span class="pill ok">verde</span></td><td><span class="pill ok">verde</span></td><td><span class="pill ok">verde</span></td></tr>
+          </tbody>
+        </table>
+      </div>
       <div class="grafica" aria-hidden="true">
         <svg viewBox="0 0 720 220" role="img">
+          <rect x="48" y="170" width="664" height="15" fill="var(--neg-f)"/>
           <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--tenue)">
-            <text x="0" y="24">$120k</text><text x="0" y="79">$80k</text><text x="0" y="134">$40k</text><text x="0" y="189">$0</text>
+            <text x="0" y="24">$100k</text><text x="0" y="99">$50k</text><text x="0" y="174">$0</text>
           </g>
-          <g stroke="var(--regla)" stroke-width="1"><line x1="48" y1="20" x2="712" y2="20"/><line x1="48" y1="75" x2="712" y2="75"/><line x1="48" y1="130" x2="712" y2="130"/><line x1="48" y1="185" x2="712" y2="185"/></g>
-          <line x1="48" y1="102.5" x2="712" y2="102.5" stroke="var(--bajo)" stroke-width="2" stroke-dasharray="6 5"/>
-          <text x="712" y="96" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="var(--bajo)">colchón $60,000</text>
+          <g stroke="var(--regla)" stroke-width="1"><line x1="48" y1="20" x2="712" y2="20"/><line x1="48" y1="95" x2="712" y2="95"/><line x1="48" y1="170" x2="712" y2="170"/></g>
+          <line x1="48" y1="132.5" x2="712" y2="132.5" stroke="var(--bajo)" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="712" y="126" text-anchor="end" font-family="Inter, sans-serif" font-size="12" fill="var(--bajo)">colchón $25,000</text>
           <polyline class="linea-saldo" fill="none" stroke="var(--azul)" stroke-width="3" stroke-linejoin="round"
-            points="68,53.9 124,72.7 180,88.0 236,107.1 292,101.8 348,90.0 404,88.1 460,81.5 516,65.5 572,59.2 628,50.8 684,36.6"/>
-          <circle cx="236" cy="107.1" r="6" fill="var(--bajo)"/>
-          <text x="236" y="128" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--tinta)">abril: $56,650</text>
+            points="68,105.5 124,111.5 180,174.5 236,158 292,137 348,125 404,108.5 460,93.5 516,68 572,48.5 628,26 684,26"/>
+          <circle cx="180" cy="174.5" r="6" fill="var(--neg)"/>
+          <text x="196" y="182" font-family="Inter, sans-serif" font-size="12" fill="var(--neg)">marzo: −$3,000</text>
           <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--tenue)" text-anchor="middle">
             <text x="68" y="206">ene</text><text x="124" y="206">feb</text><text x="180" y="206">mar</text><text x="236" y="206">abr</text><text x="292" y="206">may</text><text x="348" y="206">jun</text><text x="404" y="206">jul</text><text x="460" y="206">ago</text><text x="516" y="206">sep</text><text x="572" y="206">oct</text><text x="628" y="206">nov</text><text x="684" y="206">dic</text>
           </g>
         </svg>
       </div>
-      <div class="tabla-wrap">
-        <table class="sem">
-          <thead><tr><th>Saldo al cierre</th><th>ene</th><th>feb</th><th>mar</th><th>abr</th><th>may</th><th>jun</th><th>jul</th><th>ago</th><th>sep</th><th>oct</th><th>nov</th><th>dic</th></tr></thead>
-          <tbody>
-            <tr><td>MX$</td><td>95,350</td><td>81,700</td><td>70,550</td><td>56,650</td><td>60,500</td><td>69,100</td><td>70,450</td><td>75,300</td><td>86,900</td><td>91,500</td><td>97,600</td><td>107,950</td></tr>
-            <tr><td>Semáforo</td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td><td><span class="pill bajo">BAJO</span></td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td><td><span class="pill ok">OK</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="lectura">Lectura rápida: el saldo baja del colchón en abril por el pago anual de ISR. Con saberlo en enero, alcanza mover un pago o cobrar antes a dos clientes.</p>
+      <p class="lectura"><strong>Lo que ve el semáforo:</strong> si compra el refrigerador en marzo, la cuenta queda en números rojos (−$3 mil) y abril y mayo siguen por debajo del colchón. No es que el negocio vaya mal: es que ese gasto cae en el mes equivocado, justo después de la cuesta de enero.</p>
+      <p class="lectura" style="border-left-color:var(--ok)"><strong>Lo que decide Don Ramiro en enero:</strong> mueve la compra a junio (o la paga a meses sin intereses). Con ese cambio, los 12 meses quedan en verde y no tiene que pedir prestado ni atrasar sueldos.</p>
+      <p class="nota">Eso es todo el servicio: con tus números reales, te decimos qué mes se pone rojo, por qué y qué opciones tienes, con tiempo para actuar.</p>
     </div>
   </section>
 
@@ -125,7 +131,7 @@ footer a, .nota a { color: var(--azul) }
     <h2 id="t2">Qué recibes</h2>
     <div class="rejilla">
       <div><h3>Tu tablero en Excel</h3><p>Abre también en Google Sheets. Sin macros. Supuestos, entradas, salidas, flujo mes a mes y una hoja de resumen con dos gráficas.</p></div>
-      <div><h3>Semáforo de 12 meses</h3><p>Cada mes queda en OK, BAJO o NEGATIVO contra el colchón que tú eliges. Ves el problema meses antes de que llegue.</p></div>
+      <div><h3>Semáforo de 12 meses</h3><p>Cada mes queda en verde (bien), amarillo (debajo de tu colchón) o rojo (no alcanza). Ves el problema meses antes de que llegue.</p></div>
       <div><h3>Nota de hallazgos</h3><p>Una página con los 3 meses críticos, qué los causa y 3 acciones posibles: cobranza, calendario de pagos o colchón.</p></div>
       <div><h3>Explicación de 20 minutos</h3><p>Videollamada para que lo uses solo: 15 minutos al mes para poner lo real y volver a mirar.</p></div>
       <div><h3>Hasta 2 escenarios</h3><p>Por ejemplo "si las ventas bajan 15 %" o "si contrato a alguien en marzo".</p></div>
@@ -151,7 +157,7 @@ footer a, .nota a { color: var(--azul) }
         <p class="nota">Total con IVA: MX$3,248. Anticipo MX$1,624 y saldo MX$1,624. Pago único, sin mensualidad.</p>
       </div>
       <ul class="lista">
-        <li>Para comercios, despachos, talleres de servicio, restaurantes y tiendas en línea.</li>
+        <li>Para taquerías y restaurantes, tiendas, papelerías, despachos, talleres de servicio y tiendas en línea.</li>
         <li>Nunca pedimos contraseñas de banco, accesos al SAT ni e.firma.</li>
         <li>No es asesoría fiscal ni contable: tu contador valida rubros e impuestos.</li>
       </ul>
@@ -178,7 +184,7 @@ footer a, .nota a { color: var(--azul) }
   </section>
 
   <footer>
-    <div>nodo-ia · tableros de flujo de caja para pymes en México · <a href="aviso-privacidad.html">Aviso de privacidad</a> · Los términos del servicio van con cada cotización.</div>
+    <div>nodo-ia · tableros de flujo de caja para pymes · Mixquiahuala de Juárez, Hidalgo · <a href="aviso-privacidad.html">Aviso de privacidad</a> · Los términos del servicio van con cada cotización.</div>
     <div>Elaborado con asistencia de inteligencia artificial, revisado por el titular. Herramienta de planeación; no es asesoría fiscal ni contable.</div>
   </footer>
 </div>
