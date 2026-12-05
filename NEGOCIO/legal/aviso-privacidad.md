@@ -4,7 +4,7 @@
 > jurídica. Antes de usarlo, Jorge debe validarlo con un abogado o con el contador, confirmar el domicilio y
 > el canal de contacto, y publicar también el aviso integral si la autoridad lo requiere para su caso.
 
-> Elaborado con asistencia de inteligencia artificial, revisado por el titular.
+> Elaborado por un sistema de inteligencia artificial con verificaciones automáticas.
 
 **Fecha de última actualización:** 2026-12-03 (borrador)
 
@@ -73,9 +73,9 @@ archivos de proyecto del cliente se eliminan al cierre del servicio, salvo que e
 Este aviso puede cambiar. La versión vigente estará en {{URL_AVISO}} y en la última fecha de actualización.
 
 ## 8. Aviso de IA
-Nuestros servicios son elaborados con asistencia de inteligencia artificial y revisados por una persona.
+Nuestros servicios son elaborados por un sistema de inteligencia artificial con verificaciones automáticas.
 Usted tiene derecho a saberlo antes de contratar.
 
 ---
 
-Elaborado con asistencia de inteligencia artificial, revisado por el titular.
+Elaborado por un sistema de inteligencia artificial con verificaciones automáticas.

@@ -4,7 +4,7 @@
 **Tiempo de entrega:** 3 días hábiles desde que llegan anticipo + datos completos.
 **Base técnica:** `PRODUCTOS/flujo-caja/` (plantilla, demo y generador). Fuente del generador: PC Ubuntu `~/nodo-ia-admin/producto-s3/generar_tablero.py`.
 
-> Elaborado con asistencia de inteligencia artificial, revisado por el titular. No es asesoría fiscal ni contable.
+> Elaborado por un sistema de inteligencia artificial con verificaciones automáticas. No es asesoría fiscal ni contable.
 
 ## Qué recibe el cliente
 1. **Libro de Excel (.xlsx) armado con sus datos**, que abre también en Google Sheets. Sin macros. Hojas:
@@ -16,7 +16,7 @@
    - **Flujo**: saldo inicial/final por mes, semáforo OK/BAJO/NEGATIVO, meses que aguanta el saldo.
 2. **Hasta 2 escenarios** en el mismo libro si el cliente los pide (p. ej. "ventas −15 %" o "contratar a una persona en marzo"): copia de la hoja Supuestos/Entradas/Salidas en un segundo archivo.
 3. **Nota de hallazgos (1 página, PDF o correo):** los 3 meses críticos, qué los causa y 3 acciones posibles (cobranza, calendario de pagos, colchón). Sin opiniones fiscales.
-4. **Videollamada de 20 min** (Jorge) para explicar el uso, o video grabado si el cliente prefiere.
+4. **Guía de uso** escrita paso a paso (15 min al mes) y dudas por correo. Sin videollamada: Jorge no revisa ni explica (decisión 2026-12-05).
 5. **15 días de correcciones** sobre errores del libro o datos mal capturados (términos de servicio).
 
 ## Qué entrega el cliente (cuestionario de levantamiento, `NEGOCIO/s3-flujo-caja/cuestionario.md`)
@@ -36,7 +36,7 @@
 | 3. Captura de datos en plantilla + escenarios | IA (sesión) | — |
 | 4. Nota de hallazgos | IA (sesión) | — |
 | 5. Revisión QA (`qa-entrega.md`) y envío | Jorge | 25 min |
-| 6. Videollamada de explicación | Jorge | 20 min |
+| 6. Guía de uso (plantilla fija) | agente | 0 min |
 | 7. Cobro del saldo + CFDI | Jorge | 5 min |
 Medir las horas reales de Jorge en la primera entrega y ajustar precio u horas (ranking H04-2).
 

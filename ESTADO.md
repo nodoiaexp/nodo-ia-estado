@@ -70,7 +70,7 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 - Ingresos: MX$0. El plazo de 12 meses empieza con el primer ingreso.
 
 ## Pendientes
-0. Página https://nodoiaexp.github.io reescrita 2026-12-05 (Hilo 06): arriba explica el servicio con el ejemplo de una taquería ficticia (marzo en rojo por compra de refrigerador; moverla a junio). Captación S3 por Jorge (~75 min, `NEGOCIO/s3-flujo-caja/CAPTACION.md`) cuando esté `mensajes.md`; revisión al día 14. Tailscale: Jorge hace Disable key expiry de nodo-ia.
+0. Página https://nodoiaexp.github.io reescrita 2026-12-05 (Hilo 06): arriba explica el servicio con el ejemplo de una taquería ficticia (marzo en rojo por compra de refrigerador; moverla a junio). Mismo día, por decisión de Jorge: S3 se vende como servicio automatizado con IA y verificaciones automáticas; Jorge no revisa entregas; sin videollamada (guía de uso escrita); no se usa "nuestro equipo". Captación S3 por Jorge (~75 min, `NEGOCIO/s3-flujo-caja/CAPTACION.md`) cuando esté `mensajes.md`; revisión al día 14. Tailscale: Jorge hace Disable key expiry de nodo-ia.
 1. Antes del primer CFDI: Jorge agrega a su RFC las actividades de consultoría en computación y comercio por internet (con su contador). Plataforma de cobro con tarjeta: pospuesta hasta un producto para personas.
 2. Comprar no-break. Riesgo: el internet del módem Optimix se cae a ratos.
 3. Prueba de restauración mensual (próxima: 2027-01-01) con `prueba-restauracion.sh --fresco` desde la PC Ubuntu.
