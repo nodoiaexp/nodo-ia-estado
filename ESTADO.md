@@ -3,7 +3,7 @@
 **Última actualización:** 2026-12-04 · CIERRE del Hilo 05 (Primer producto)
 
 ## Fase actual
-nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo del agente con topes de gasto, respaldo diario cifrado (restauración 30/30). Cobro definido (`COBRO.md`): cuenta-nodo = Nu de Jorge dedicada (corte MX$0 el 2026-12-01 21:00), SPEI + CFDI, régimen PFAE de Jorge. **Hilo 05 (cerrado): primer producto = S3 tablero de flujo de caja, MX$2,800 + IVA** (`NEGOCIO/s3-flujo-caja/`: ENTREGABLE, CAPTACION; demo y plantilla en `PRODUCTOS/flujo-caja/`). Página publicada 2026-12-04 en https://nodoiaexp.github.io (repo público nodoiaexp/nodoiaexp.github.io; se publica desde la PC con `~/nodo-ia-admin/sitio/publicar.sh`). Agente con cola H05-1..8 (hasta 2026-12-08). Tailscale: instalador en `~operador/instalar-hilo05/tailscale.sh`, espera a Jorge.
+nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo del agente con topes de gasto, respaldo diario cifrado (restauración 30/30). Cobro definido (`COBRO.md`): cuenta-nodo = Nu de Jorge dedicada (corte MX$0 el 2026-12-01 21:00), SPEI + CFDI, régimen PFAE de Jorge. **Hilo 05 (cerrado): primer producto = S3 tablero de flujo de caja, MX$2,800 + IVA** (`NEGOCIO/s3-flujo-caja/`: ENTREGABLE, CAPTACION; demo y plantilla en `PRODUCTOS/flujo-caja/`). Página publicada 2026-12-04 en https://nodoiaexp.github.io (repo público nodoiaexp/nodoiaexp.github.io; se publica desde la PC con `~/nodo-ia-admin/sitio/publicar.sh`). Agente con cola H05-1..8 (hasta 2026-12-08). Acceso remoto por Tailscale (nodo-ia = 100.64.53.53). Siguiente: captación y primera venta.
 
 ## Hardware y sistema
 - Mini PC sin ventilador, Celeron N2840 (2 núcleos), 8 GB DDR3L, mSATA de 128 GB, 2 LAN. Consumo ~10 W.
@@ -60,18 +60,18 @@ nodo-ia opera por su cuenta: reporte diario por Telegram, sesiones de trabajo de
 | 2026-12-01 | Respaldos: diario, cifrado con age, completo (incluye secretos); copias en nodo-ia + PC Ubuntu; prueba de restauración mensual |
 | 2026-12-01 | Admin: sudo acotado por lista de scripts root sin argumentos; ampliar la lista requiere la contraseña de Jorge |
 | 2026-12-01 | Cobro: cuenta-nodo = Nu de Jorge dedicada (corte MX$0), SPEI + CFDI para empresas, cobro con tarjeta se define en Hilo 05, PFAE sin RESICO, provisión ISR 30 % de utilidad, Stripe/PayPal pospuestos, tarjeta de débito virtual solo para Console. Impuestos del ingreso = costo de nodo-ia (`COBRO.md`) |
-| 2026-12-04 | Primer producto: S3 tablero de flujo de caja MX,800 + IVA; página en nodoiaexp.github.io (GitHub Pages, MXbash); captación sin gasto por red directa de Jorge; sin plataforma de tarjeta por ahora; acceso remoto con Tailscale |
+| 2026-12-04 | Primer producto: S3 tablero de flujo de caja MX$2,800 + IVA; página en nodoiaexp.github.io (GitHub Pages, MX$0); captación sin gasto por red directa de Jorge; sin plataforma de tarjeta por ahora; acceso remoto con Tailscale |
 | 2026-12-01 | Rutinas con cron de `agente` (sin root). Trabajo por cola `TAREAS.md`: sin tareas no se gasta. Topes US$0.20 sesión / 0.40 día / 2.50 mes, reserva US$1; modelo Haiku 5.5 |
 
 ## Finanzas (al 2026-12-01)
 - Créditos API: US$10.00 (comprados 2026-12-01, caducan 2027-12-01). Gasto: US$0.005 (prueba de sesión del Hilo 03); detalle en `GASTO-API.csv`.
 - Capital por reintegrar a Jorge: **MX$2,080.00 + US$10.00**.
-- Mano de obra de Jorge por pagar: **MX$1,429.00** (técnico guiado 6 h 33 min = MX$1,179; trámites/cuentas 1 h 40 min = MX$250).
+- Mano de obra de Jorge por pagar: **MX$1,541.00** (técnico guiado 6 h 52 min = MX$1,236; trámites/cuentas 2 h 02 min = MX$305).
 - Ingresos: MX$0. El plazo de 12 meses empieza con el primer ingreso.
 
 ## Pendientes
-0. Hilo 05: Jorge instala Tailscale (sábado 2026-12-05 temprano). Luego: captación por WhatsApp (~75 min, `CAPTACION.md`).
-1. Antes del primer CFDI: Jorge agrega a su RFC las actividades de consultoría en computación y comercio por internet (con su contador). Plataforma de cobro con tarjeta: Hilo 05.
+0. Captación S3 por Jorge (~75 min, `NEGOCIO/s3-flujo-caja/CAPTACION.md`) cuando esté `mensajes.md`; revisión al día 14. Tailscale: Jorge hace Disable key expiry de nodo-ia.
+1. Antes del primer CFDI: Jorge agrega a su RFC las actividades de consultoría en computación y comercio por internet (con su contador). Plataforma de cobro con tarjeta: pospuesta hasta un producto para personas.
 2. Comprar no-break. Riesgo: el internet del módem Optimix se cae a ratos.
 3. Prueba de restauración mensual (próxima: 2027-01-01) con `prueba-restauracion.sh --fresco` desde la PC Ubuntu.
 4. Verificar el teclado latinoamericano en consola física (solo si algún día se conecta monitor).
