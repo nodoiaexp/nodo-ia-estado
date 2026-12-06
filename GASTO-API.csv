@@ -9,3 +9,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-04,16:00,(H04-6) Calculadoras: propón en `PRODUCTOS/calculadoras-ideas.md` 3 calculadora,claude-haiku-5-5,7,0.007700,success
 2026-12-05,10:00,(H05-1) Cuestionario: lee `NEGOCIO/s3-flujo-caja/ENTREGABLE.md` y escribe `NEGOC,claude-haiku-5-5,12,0.009300,success
 2026-12-05,16:00,(H05-2) Mensajes: lee `NEGOCIO/s3-flujo-caja/CAPTACION.md` y escribe `NEGOCIO/s3,claude-haiku-5-5,15,0.015700,success
+2026-12-06,10:00,(H05-3) QA y entrega: escribe `NEGOCIO/s3-flujo-caja/qa-entrega.md`: lista de 15,claude-haiku-5-5,19,0.029300,success
