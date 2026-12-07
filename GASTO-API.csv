@@ -12,3 +12,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-06,10:00,(H05-3) QA y entrega: escribe `NEGOCIO/s3-flujo-caja/qa-entrega.md`: lista de 15,claude-haiku-5-5,19,0.029300,success
 2026-12-06,16:00,(H05-4) Hallazgos: crea `NEGOCIO/s3-flujo-caja/plantilla-hallazgos.md` (1 págin,claude-haiku-5-5,11,0.014400,success
 2026-12-07,10:00,(H05-5) FAQ: escribe `NEGOCIO/s3-flujo-caja/faq.md` con 10 preguntas y respuesta,claude-haiku-5-5,12,0.011400,success
+2026-12-07,16:00,(H05-6) Giros: escribe `PRODUCTOS/flujo-caja/escenarios-giros.md` con supuestos ,claude-haiku-5-5,13,0.016800,success
