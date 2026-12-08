@@ -14,3 +14,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-07,10:00,(H05-5) FAQ: escribe `NEGOCIO/s3-flujo-caja/faq.md` con 10 preguntas y respuesta,claude-haiku-5-5,12,0.011400,success
 2026-12-07,16:00,(H05-6) Giros: escribe `PRODUCTOS/flujo-caja/escenarios-giros.md` con supuestos ,claude-haiku-5-5,13,0.016800,success
 2026-12-08,10:00,(H05-7) Producto 2: con `PRODUCTOS/calculadoras-ideas.md` y `NEGOCIO/ranking.md`,claude-haiku-5-5,15,0.017900,success
+2026-12-08,16:00,(H05-8) Revisión: lee BITACORA de esta semana y `NEGOCIO/s3-flujo-caja/`; escri,claude-haiku-5-5,16,0.018700,success
