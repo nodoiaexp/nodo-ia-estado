@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuántos días tarda su negocio en cobrar? · Calculadora</title>
+<meta name="description" content="Calcule cuántos días tarda su negocio en cobrar y cuánto dinero tiene atrapado en cuentas por cobrar. Elaborada con asistencia de IA; resultado orientativo.">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: 1rem; line-height: 1.5; color: #1a1a1a; background: #f7f7f5; }
+  main { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+  h1 { font-size: 1.6rem; line-height: 1.25; margin: .5rem 0 .25rem; }
+  h2 { font-size: 1.2rem; margin: 0 0 .5rem; }
+  .sub { margin: 0 0 1rem; color: #333; }
+  .aviso { background: #fff; border-left: 4px solid #8a5a00; padding: .6rem .8rem; margin: 0 0 1rem; color: #1a1a1a; }
+  .panel { background: #fff; border: 1px solid #d6d6d0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+  .campo { margin-bottom: 1rem; }
+  label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  input, select { width: 100%; font: inherit; padding: .5rem .6rem; border: 1px solid #6b6b66; border-radius: 4px; background: #fff; color: #1a1a1a; }
+  input[aria-invalid="true"], select[aria-invalid="true"] { border: 2px solid #a11d1d; }
+  .ayuda { margin: .25rem 0 0; font-size: .9rem; color: #4a4a46; }
+  .error { margin: .25rem 0 0; font-size: .9rem; color: #a11d1d; font-weight: 600; }
+  .privacidad { font-size: .9rem; color: #4a4a46; margin: 0 0 1rem; }
+  .acciones { display: flex; gap: .5rem; flex-wrap: wrap; }
+  button, .btn { font: inherit; font-weight: 700; padding: .6rem 1rem; border-radius: 4px; border: 2px solid #1f4e79; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn-primario { background: #1f4e79; color: #fff; }
+  .btn-secundario { background: #fff; color: #1f4e79; }
+  button:focus-visible, .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #1f4e79; outline-offset: 2px; }
+  #res:empty { border: 0; padding: 0; margin: 0; }
+  #res { background: #fff; border: 1px solid #d6d6d0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+  #res p { margin: .5rem 0; }
+  .sem { display: inline-block; padding: .15rem .55rem; border-radius: 4px; font-weight: 700; font-size: .9rem; margin-right: .35rem; }
+  .sem-verde { background: #e6f4ea; color: #1e6b34; }
+  .sem-ambar { background: #fff4d6; color: #8a5a00; }
+  .sem-rojo { background: #fde8e8; color: #a11d1d; }
+  .pie { font-size: .85rem; color: #4a4a46; border-top: 1px solid #d6d6d0; padding-top: .5rem; margin-top: .75rem !important; }
+  .cta { background: #fff; border: 1px solid #d6d6d0; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+  .cta .aviso-chico { font-size: .85rem; color: #4a4a46; margin-bottom: 0; }
+  .sin-js { color: #a11d1d; }
+  @media (min-width: 40rem) {
+    .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    .acciones, .cta { display: none !important; }
+    .panel, #res, .aviso { border: 1px solid #000; background: #fff; }
+    input, select { border: 1px solid #000; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <noscript><p class="sin-js">Esta calculadora necesita JavaScript activado para calcular.</p></noscript>
+
+  <h1>¿Cuántos días tarda su negocio en cobrar?</h1>
+  <p class="sub">Calcule cuánto dinero tiene atrapado en cuentas por cobrar y cuánto podría liberar si cobra más rápido. Toma un minuto.</p>
+
+  <p class="aviso" role="note"><strong>Aviso:</strong> Calculadora elaborada con asistencia de inteligencia artificial. Resultado orientativo; no es asesoría fiscal, contable ni financiera, y no sustituye a su contador.</p>
+
+  <form id="f" novalidate autocomplete="off">
+    <div class="panel">
+      <div class="campo">
+        <label for="periodo">Periodo que quiere medir</label>
+        <select id="periodo" name="periodo" aria-describedby="h-periodo">
+          <option value="30" selected>Mes (30 días)</option>
+          <option value="90">Trimestre (90 días)</option>
+          <option value="365">Año (365 días)</option>
+          <option value="otro">Otro</option>
+        </select>
+        <p class="ayuda" id="h-periodo">El periodo en que registró las ventas a crédito.</p>
+      </div>
+
+      <div class="campo" id="c-dias" hidden>
+        <label for="dias">Días del periodo (solo si elige "Otro")</label>
+        <input id="dias" name="dias" type="text" inputmode="numeric" aria-describedby="h-dias e-dias">
+        <p class="ayuda" id="h-dias">Cuántos días cubre el periodo.</p>
+        <p class="error" id="e-dias" hidden></p>
+      </div>
+
+      <div class="campo">
+        <label for="ventas">Ventas a crédito del periodo (MX$, con IVA)</label>
+        <input id="ventas" name="ventas" type="text" inputmode="decimal" aria-describedby="h-ventas e-ventas">
+        <p class="ayuda" id="h-ventas">Solo lo vendido a crédito, no las de contado.</p>
+        <p class="error" id="e-ventas" hidden></p>
+      </div>
+
+      <div class="campo">
+        <label for="saldo">Saldo promedio de cuentas por cobrar (MX$, con IVA)</label>
+        <input id="saldo" name="saldo" type="text" inputmode="decimal" aria-describedby="h-saldo e-saldo">
+        <p class="ayuda" id="h-saldo">Lo que le deben a la fecha. Si no lo tiene: (saldo al inicio + saldo al final) ÷ 2.</p>
+        <p class="error" id="e-saldo" hidden></p>
+      </div>
+
+      <div class="campo">
+        <label for="meta">Meta de días para cobrar</label>
+        <input id="meta" name="meta" type="text" inputmode="numeric" value="30" aria-describedby="h-meta e-meta">
+        <p class="ayuda" id="h-meta">Cuántos días le gustaría tardar en cobrar. 30 es una referencia común; no es una garantía.</p>
+        <p class="error" id="e-meta" hidden></p>
+      </div>
+
+      <div class="campo">
+        <label for="tasa">Costo anual de su dinero (%, opcional)</label>
+        <input id="tasa" name="tasa" type="text" inputmode="decimal" aria-describedby="h-tasa e-tasa">
+        <p class="ayuda" id="h-tasa">Tasa anual de un crédito o de lo que le rinde su dinero. Si la deja vacía, no se calcula el costo.</p>
+        <p class="error" id="e-tasa" hidden></p>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="btn-primario">Calcular</button>
+        <button type="button" class="btn-secundario" id="limpiar">Limpiar</button>
+      </div>
+    </div>
+
+    <p class="privacidad">Sus datos se quedan en este navegador: no se guardan ni se envían a nadie.</p>
+  </form>
+
+  <div id="res" aria-live="polite"></div>
+
+  <section class="cta" aria-labelledby="cta-t">
+    <h2 id="cta-t">¿Quiere ver este dinero en un tablero de 12 meses?</h2>
+    <p>Armamos un tablero de flujo de caja con sus datos: saldos mensuales, cobros pendientes y el primer mes que quedaría bajo su colchón. Servicio de nodo-ia, MX$2,800 + IVA (MX$3,248), 3 días hábiles. Anticipo de 50 % por transferencia SPEI y CFDI.</p>
+    <p><a class="btn btn-primario" href="mailto:nodoiaexp@gmail.com?subject=Tablero%20de%20flujo%20de%20caja">Pedir mi tablero de flujo de caja</a></p>
+    <p class="aviso-chico">Elaborado con asistencia de inteligencia artificial. Precio con IVA desglosado como arriba; no es asesoría fiscal ni contable. No se promete ningún ahorro ni resultado.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  var form = document.getElementById('f');
+  var periodo = document.getElementById('periodo');
+  var campoDias = document.getElementById('c-dias');
+  var res = document.getElementById('res');
+  var limpiar = document.getElementById('limpiar');
+
+  var CAMPOS = ['dias', 'ventas', 'saldo', 'meta', 'tasa'];
+  var REGLAS = {
+    dias:   { entero: true, min: 1, max: 366, rango: 'Use un número entre 1 y 366.' },
+    ventas: { min: 0 },
+    saldo:  { min: 0 },
+    meta:   { entero: true, min: 1, max: 365, rango: 'Use un número entre 1 y 365.' },
+    tasa:   { min: 0, max: 100, rango: 'La tasa debe estar entre 0 y 100.', opcional: true }
+  };
+  var TEXTO_SEM = { verde: 'Verde', ambar: 'Ámbar', rojo: 'Rojo' };
+
+  function el(id) { return document.getElementById(id); }
+
+  function marcar(id, msg) {
+    var input = el(id);
+    var e = el('e-' + id);
+    e.textContent = msg || '';
+    e.hidden = !msg;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+
+  // Lee y valida un campo numérico. Devuelve {valor} | {vacio} | {err}.
+  function leer(id) {
+    var r = REGLAS[id];
+    var s = el(id).value.trim();
+    if (s === '') {
+      return r.opcional ? { vacio: true } : { err: 'Capture este dato para calcular.' };
+    }
+    if (s.indexOf(',') >= 0) {
+      return { err: 'Use punto para decimales, sin separador de miles.' };
+    }
+    if (s.charAt(0) === '-') {
+      return { err: 'El valor no puede ser negativo.' };
+    }
+    var re = r.entero ? /^\d+$/ : /^\d+(\.\d+)?$/;
+    if (!re.test(s)) {
+      return { err: r.entero ? 'Escriba un número entero.' : 'Escriba solo números, con punto para decimales.' };
+    }
+    var n = Number(s);
+    if (r.min !== undefined && n < r.min) { return { err: r.rango || 'El valor no puede ser negativo.' }; }
+    if (r.max !== undefined && n > r.max) { return { err: r.rango }; }
+    return { valor: n };
+  }
+
+  function sincronizarDias() {
+    campoDias.hidden = periodo.value !== 'otro';
+  }
+
+  // Miles con coma, sin decimales (pesos enteros).
+  function fmt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function parrafo(partes) {
+    var p = document.createElement('p');
+    partes.forEach(function (x) {
+      if (typeof x === 'string') {
+        p.appendChild(document.createTextNode(x));
+      } else if (x.b !== undefined) {
+        var b = document.createElement('strong');
+        b.textContent = x.b;
+        p.appendChild(b);
+      } else if (x.sem) {
+        var s = document.createElement('span');
+        s.className = 'sem sem-' + x.sem;
+        s.textContent = TEXTO_SEM[x.sem];
+        p.appendChild(s);
+      }
+    });
+    return p;
+  }
+
+  function calcular() {
+    CAMPOS.forEach(function (id) { marcar(id, ''); });
+
+    var aCalcular = periodo.value === 'otro' ? ['dias', 'ventas', 'saldo', 'meta', 'tasa'] : ['ventas', 'saldo', 'meta', 'tasa'];
+    var errores = [];
+    var v = {};
+
+    aCalcular.forEach(function (id) {
+      var r = leer(id);
+      if (r.err) {
+        marcar(id, r.err);
+        errores.push(id);
+      } else {
+        v[id] = r.vacio ? null : r.valor;
+      }
+    });
+
+    if (errores.length === 0 && v.ventas === 0) {
+      marcar('ventas', 'Capture sus ventas a crédito del periodo. Con cero no se puede calcular el plazo de cobro.');
+      errores.push('ventas');
+    }
+
+    if (errores.length > 0) {
+      res.textContent = '';
+      el(errores[0]).focus();
+      return;
+    }
+
+    var D = periodo.value === 'otro' ? v.dias : Number(periodo.value);
+    var V = v.ventas, C = v.saldo, M = v.meta, T = v.tasa;
+
+    var VD = V / D;                       // ventas diarias a crédito
+    var dso = Math.round((C / VD) * 10) / 10; // días promedio de cobro, 1 decimal
+    var CM = VD * M;                      // saldo meta de CxC
+    var L = Math.max(0, C - CM);          // dinero que se libera a la meta
+    var K = T === null ? null : L * T / 100; // costo anual estimado
+    var dL = VD;                          // liberación por cada día menos
+
+    var color = dso > 60 ? 'rojo' : (dso > M ? 'ambar' : 'verde');
+
+    res.textContent = '';
+    var h = document.createElement('h2');
+    h.textContent = 'Resultado';
+    res.appendChild(h);
+
+    res.appendChild(parrafo(['Su negocio tarda ', { b: dso.toFixed(1) + ' días' }, ' en cobrar, en promedio.']));
+
+    res.appendChild(parrafo([
+      { sem: color },
+      ' ',
+      dso <= M ? 'Dentro de su meta de ' + M + ' días.' : 'Por encima de su meta de ' + M + ' días.'
+    ]));
+    if (dso > 60) {
+      res.appendChild(parrafo(['Por encima de 60 días: conviene revisar su política de cobro.']));
+    }
+
+    if (L > 0) {
+      res.appendChild(parrafo(['Si cobra en ' + M + ' días, podría liberar aprox. ', { b: 'MX$' + fmt(L) }, ' de efectivo.']));
+    } else {
+      res.appendChild(parrafo(['Ya cobra dentro de su meta; no hay efectivo por liberar con esta referencia.']));
+    }
+
+    res.appendChild(parrafo(['Cada día que reduzca su plazo de cobro libera aprox. ', { b: 'MX$' + fmt(dL) }, '.']));
+
+    if (K !== null) {
+      res.appendChild(parrafo(['El dinero atrapado le cuesta aprox. ', { b: 'MX$' + fmt(K) }, ' al año a una tasa de ' + String(T) + ' %.']));
+    }
+
+    var pie = parrafo(['Resultado orientativo, calculado con asistencia de IA. No es asesoría fiscal, contable ni financiera.']);
+    pie.className = 'pie';
+    res.appendChild(pie);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    calcular();
+  });
+
+  periodo.addEventListener('change', sincronizarDias);
+
+  limpiar.addEventListener('click', function () {
+    form.reset();
+    CAMPOS.forEach(function (id) { marcar(id, ''); });
+    sincronizarDias();
+    res.textContent = '';
+    periodo.focus();
+  });
+
+  sincronizarDias();
+})();
+</script>
+</body>
+</html>
