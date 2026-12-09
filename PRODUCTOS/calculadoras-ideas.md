@@ -2,13 +2,13 @@
 
 **Fecha:** 2026-12-04 · **Insumo de:** Hilo 05 (captación) y H05-7 (spec de la calculadora 1) · **Estado:** propuesta para Jorge.
 
-> Elaborado con asistencia de inteligencia artificial, revisado por el titular. No es asesoría fiscal, contable ni financiera; los resultados son estimaciones orientativas.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. No es asesoría fiscal, contable ni financiera; los resultados son estimaciones orientativas.
 
 ## Criterios comunes
 - **Formato:** un solo `index.html` con HTML, CSS y JavaScript en línea. Sin servidor, sin base de datos, sin cuentas.
 - **Privacidad:** los datos se quedan en el navegador. No se guardan, no se envían y no usan analítica de terceros. Eso simplifica el aviso de privacidad (`NEGOCIO/legal/aviso-privacidad.md`).
 - **Idioma y moneda:** español de México, MX$, IVA 16 %.
-- **Aviso visible:** "Calculadora elaborada con IA; revisada por nodo-ia. Resultado orientativo, no sustituye a su contador." Va en la página y en el resultado impreso.
+- **Aviso visible:** "Calculadora elaborada con asistencia de IA y verificaciones automáticas. Resultado orientativo, no sustituye a su contador." Va en la página y en el resultado impreso.
 - **Puente a servicios:** cada calculadora termina con un botón que lleva a la cotización de S3 (tablero de flujo de caja), el servicio de mejor puesto en `NEGOCIO/ranking.md`.
 
 ---

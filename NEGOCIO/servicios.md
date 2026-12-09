@@ -2,7 +2,7 @@
 
 **Versión:** 2026-12-02 · **Estado:** borrador para el ranking (H04-2). Precios sin cerrar: los valida Jorge.
 
-> Elaborado con asistencia de inteligencia artificial, revisado por el titular.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 ## Supuestos
 - **Entrega:** 100 % remota. Cada entregable es texto, código o documento; no hay visitas ni hardware.

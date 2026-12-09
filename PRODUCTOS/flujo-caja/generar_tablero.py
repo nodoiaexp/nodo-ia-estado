@@ -29,7 +29,7 @@ PCT = "0.0%"
 MES = "mmm-yy"
 C0, CN = 3, 14                                       # columnas C..N = meses 1..12
 MESES = [L(c) for c in range(C0, CN + 1)]
-AVISO_IA = "Elaborado con asistencia de inteligencia artificial, revisado por el titular."
+AVISO_IA = "Elaborado con asistencia de inteligencia artificial y verificaciones automáticas."
 AVISO_FISCAL = "Herramienta de planeación. No es asesoría fiscal ni contable: su contador valida rubros e impuestos."
 
 

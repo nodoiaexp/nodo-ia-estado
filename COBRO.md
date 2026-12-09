@@ -28,7 +28,7 @@ Jorge agrega la CLABE a mano al enviar una cotización.
 - ISR: la utilidad de nodo-ia se suma a la de Jorge y paga a su tasa marginal (tarifa progresiva). **Provisión: se aparta el 30 % de la utilidad de cada mes** (ingreso menos costos deducibles con CFDI) hasta que su contador confirme la tasa real.
 - IVA: se cobra el 16 % y se entera el neto (IVA cobrado menos IVA acreditable de API, comisiones y herramientas con factura). El IVA cobrado nunca cuenta como ingreso.
 - Gastos deducibles: pedir CFDI a nombre de Jorge cuando sea posible. Anthropic factura desde el extranjero sin CFDI: se registra en LIBRO con su recibo.
-- Cada CFDI y cotización lleva: "Elaborado con asistencia de inteligencia artificial, revisado por el titular".
+- Cada CFDI y cotización lleva: "Elaborado con asistencia de inteligencia artificial y verificaciones automáticas" (Jorge no revisa las entregas, decisión 2026-12-05).
 - Impuestos causados por ingresos de nodo-ia son costo de nodo-ia, no de Jorge.
 
 ## Fuentes (verificadas 2026-12-01)

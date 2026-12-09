@@ -4,7 +4,7 @@
 > jurídica. Los valores marcados **[PROPUESTA]** son decisiones de negocio que Jorge debe confirmar o cambiar.
 > Antes de usar este documento con un cliente, Jorge debe validarlo con un abogado o con el contador.
 
-> Elaborado con asistencia de inteligencia artificial, revisado por el titular.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 **Versión:** borrador 2026-12-03 · **Prestador:** {{NOMBRE_COMPLETO}}, persona física con actividad empresarial y
 profesional, responsable del proyecto nodo-ia (en adelante, "nodo-ia").
@@ -13,10 +13,10 @@ Estos términos aplican a cada cotización aceptada por el cliente. Si una cotiz
 firmada, prevalece la cotización en ese punto.
 
 ## 1. Aviso de inteligencia artificial
-Los servicios y entregables de nodo-ia son elaborados con asistencia de inteligencia artificial (IA). Una persona
-supervisa el trabajo, lo revisa antes de entregarlo y responde por él frente al cliente. El cliente acepta este
-modo de trabajo al contratar. Los entregables pueden contener errores que la revisión humana no detecte; por eso
-existe la garantía de la sección 6.
+Los servicios y entregables de nodo-ia son elaborados con asistencia de inteligencia artificial (IA). Antes de
+entregarlos pasan verificaciones automáticas; ninguna persona revisa su contenido. El prestador responde por el
+servicio frente al cliente. El cliente acepta este modo de trabajo al contratar. Los entregables pueden contener
+errores que las verificaciones automáticas no detecten; por eso existe la garantía de la sección 6.
 
 ## 2. Alcance
 1. El alcance del servicio es el descrito en la cotización aceptada: servicio, entregables, formato, fechas y número
@@ -99,4 +99,4 @@ Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Las part
 
 ---
 
-Elaborado con asistencia de inteligencia artificial, revisado por el titular.
+Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.

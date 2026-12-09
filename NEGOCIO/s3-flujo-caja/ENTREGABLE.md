@@ -28,14 +28,15 @@
 - Colchón que le daría tranquilidad (si no sabe: 1 mes de pagos fijos).
 **Nunca pedimos:** contraseñas de banca, accesos al SAT, e.firma, ni CLABE de terceros.
 
-## Proceso interno (1 h de Jorge, 3 sesiones de IA)
+## Proceso interno (~20 min de Jorge, 3 sesiones de IA)
 | Paso | Quién | Tiempo |
 |---|---|---|
 | 1. Cotización (`plantillas/cotizacion.md`) + cuestionario | IA prepara, Jorge envía | 10 min Jorge |
 | 2. Anticipo recibido → registrar en LIBRO | Jorge (aviso) | 2 min |
 | 3. Captura de datos en plantilla + escenarios | IA (sesión) | — |
 | 4. Nota de hallazgos | IA (sesión) | — |
-| 5. Revisión QA (`qa-entrega.md`) y envío | Jorge | 25 min |
+| 5. Verificaciones automáticas (`qa_tablero.py` + `qa-entrega.md`) y correo de entrega listo | agente | — |
+| 5b. Envío del correo (solo porque requiere su cuenta; no revisa el contenido) | Jorge | 3 min |
 | 6. Guía de uso (plantilla fija) | agente | 0 min |
 | 7. Cobro del saldo + CFDI | Jorge | 5 min |
 Medir las horas reales de Jorge en la primera entrega y ajustar precio u horas (ranking H04-2).

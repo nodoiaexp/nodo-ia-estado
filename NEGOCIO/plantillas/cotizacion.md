@@ -3,7 +3,7 @@
 **Fecha de emisión:** {{FECHA_EMISION}}
 **Vigencia:** 15 días naturales a partir de la fecha de emisión (hasta {{FECHA_VIGENCIA}}).
 
-> Elaborado con asistencia de inteligencia artificial, revisado por el titular.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 > **Plantilla — uso interno.** Antes de enviar, Jorge sustituye todos los campos `{{...}}`, borra las notas en
 > *cursiva* y confirma el precio. Esta plantilla no es un compromiso hasta que Jorge la firme.
@@ -76,10 +76,10 @@ Para aceptar, el cliente responde por correo a {{CORREO_CONTACTO}} con la frase 
 ---
 
 **Aviso de inteligencia artificial:** esta cotización y los entregables de este servicio fueron elaborados con
-asistencia de inteligencia artificial y son revisados por el titular antes de su entrega. El cliente sabe que el
-trabajo lo hace una IA supervisada por una persona.
+asistencia de inteligencia artificial y pasan verificaciones automáticas antes de su entrega. Ninguna persona
+revisa el contenido: el cliente sabe que el trabajo lo hace una IA. Los errores se corrigen dentro de la garantía.
 
-Elaborado con asistencia de inteligencia artificial, revisado por el titular.
+Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 *Notas para Jorge (borrar antes de enviar):*
 - *Llenar `{{CLABE}}` a mano desde la cuenta de cobro; no guardar la CLABE en el repo.*
