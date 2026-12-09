@@ -35,7 +35,7 @@ Estado: **P** = la corre el script; **A** = la corre el agente leyendo el libro 
 | 11 | Fórmulas y cálculo | Filas calculadas con fórmula, sin `#REF!`/`#VALUE!`/`#DIV/0!`; saldo final = saldo inicial + entradas − salidas en los 12 meses (recálculo) | P (V11) + A | Reconstruir desde la plantilla |
 | 12 | Semáforo y meses críticos | Semáforo con `OK`, `BAJO` y `NEGATIVO`; `OK` solo si saldo ≥ colchón; los 3 meses críticos de la nota de hallazgos coinciden con el semáforo | P (V12) + A | Corregir nota o cifras |
 | 13 | Escenarios | Sin escenario: no aplica. Con escenario: misma estructura de fórmulas que la base y nombre propio en `Supuestos!C5` | P (V13) | Rehacer copia |
-| 14 | Avisos de IA y lenguaje | Aviso de IA en Instrucciones, Tablero y Supuestos; sin "revisado por una persona" ni "nuestro equipo"; "revisado por…" solo si Jorge lo revisó | P (V14) + A | Cambiar el texto |
+| 14 | Avisos de IA y lenguaje | Aviso de IA en Instrucciones, Tablero y Supuestos; sin "revisado por una persona" ni "nuestro equipo": aviso = "elaborado con asistencia de IA y verificaciones automáticas" | P (V14) + A | Cambiar el texto |
 | 15 | Datos sensibles y lo que nunca se pide | Sin CLABE, número de tarjeta, contraseña, e.firma ni datos del SAT en el libro, la nota o el correo; en el correo, la CLABE solo como `{{CLABE}}` | P (V15) + A | Quitar el dato |
 
 Las verificaciones 04, 05, 06, 09, 11, 12 y 14 necesitan que el agente compare con el cuestionario o con la nota. El script no puede hacer esa comparación.
@@ -109,5 +109,4 @@ nodo-ia · {{CORREO_PRIVACIDAD}}
 ## Pendientes antes de la primera entrega real
 - Primera corrida del script (aún sin ejecutar en este equipo; requiere permiso para `python3`).
 - Recálculo numérico (verificación 11): requiere LibreOffice o un motor de fórmulas; hoy no está instalado.
-- Decidir el texto de `AVISO_IA` en `generar_tablero.py` (hoy dice "revisado por el titular"; ver TAREAS.md, Para coordinador).
 - `plantilla-hallazgos.md` (H05-4) para el adjunto de la nota.

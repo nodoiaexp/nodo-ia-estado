@@ -40,8 +40,8 @@ No. Muestra en qué meses podría faltar efectivo, según los supuestos que nos 
 resultados. Para decisiones fiscales, de impuestos o legales, consulta a tu contador.
 
 **9. ¿Usan IA para hacer el trabajo? ¿Quién lo revisa?**
-Sí. El tablero y la nota los elabora una inteligencia artificial, con verificaciones automáticas. Antes de
-enviarlo, el titular del proyecto hace una revisión de control de calidad. La IA puede equivocarse: si encuentras
+Sí. El tablero y la nota los elabora una inteligencia artificial y pasan verificaciones automáticas de
+estructura, sumas e insumos antes de enviarse. Ninguna persona revisa el contenido. La IA puede equivocarse: si encuentras
 un error, lo corregimos dentro de la garantía de 15 días, y te conviene contrastar las cifras con tus propios
 registros antes de decidir algo.
 
@@ -52,4 +52,4 @@ reasignarse. Los términos completos están en `NEGOCIO/legal/terminos-servicio.
 
 ---
 
-Elaborado con asistencia de inteligencia artificial. Revisar con el titular antes de publicar.
+Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.

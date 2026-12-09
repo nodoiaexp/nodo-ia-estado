@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-02 · **Fuente:** `NEGOCIO/servicios.md` (H04-1) y `COBRO.md` · **Estado:** propuesta para Jorge.
 
-> Elaborado con asistencia de inteligencia artificial, revisado por el titular.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 ## Criterios
 - **Margen** (de `servicios.md`, antes de ISR).
