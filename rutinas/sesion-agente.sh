@@ -42,7 +42,7 @@ SALIDA=$(timeout "$DURACION_MAX" claude -p "$PROMPT" \
     --max-turns "$MAX_TURNOS" \
     --output-format json \
     --permission-mode acceptEdits \
-    --allowedTools "Read" "Glob" "Grep" "Edit" "Write" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(ls:*)" "Bash(date:*)" "Bash(df:*)" \
+    --allowedTools "Read" "Glob" "Grep" "Edit" "Write" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(ls:*)" "Bash(date:*)" "Bash(df:*)" "Bash(python3 PRODUCTOS/flujo-caja/qa_tablero.py:*)" \
     --disallowedTools "WebSearch" "WebFetch" "Edit(./rutinas/**)" "Write(./rutinas/**)" "Edit(./LIBRO.csv)" "Write(./LIBRO.csv)" "Edit(./GASTO-API.csv)" "Write(./GASTO-API.csv)" \
     < /dev/null 2> "$EST/ultima-sesion.err")
 RC=$?
@@ -68,7 +68,7 @@ fi
 # --- Commit y push (el internet se cae a ratos: 3 intentos; si no, sube en la siguiente) ---
 git add -A
 git commit -qm "Sesión agente $HOY $INICIO: $TAREA_CSV (US\$$COSTO)" || true
-for i in 1 2 3; do git push -q 2>>"$EST/ultima-sesion.err" && break; sleep 30; done
+subir_repo 2>>"$EST/ultima-sesion.err"
 
 # --- Avisos ---
 case "$RES" in success) ;; *) avisar "[nodo-ia] Sesión $INICIO terminó como $RES (US\$$COSTO): $TAREA_CSV" ;; esac

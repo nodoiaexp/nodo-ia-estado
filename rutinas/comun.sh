@@ -80,3 +80,17 @@ hace() {                                              # hace <segundos>: "3 h 12
     elif [ "$s" -lt 86400 ]; then echo "$((s/3600)) h $(((s%3600)/60)) min"
     else                          echo "$((s/86400)) d $(((s%86400)/3600)) h"; fi
 }
+
+subir_repo() {                                        # sube main a GitHub; si GitHub tiene commits nuevos (PR fusionado), rebasa antes
+    local i
+    for i in 1 2 3; do
+        if git -C "$REPO" pull -q --rebase --autostash 2>&1; then
+            git -C "$REPO" push -q 2>&1 && return 0
+        else
+            git -C "$REPO" rebase --abort 2>/dev/null   # conflicto: no se pierde nada; el reporte avisa "commits sin subir"
+            echo "subir_repo: conflicto al rebasar con origin; requiere al coordinador"; return 1
+        fi
+        sleep 30
+    done
+    return 1
+}

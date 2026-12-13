@@ -51,6 +51,7 @@ PJ=$(awk '/^## /{sec=$0} sec=="## Para Jorge" && /^- \[ \]/' "$TAREAS" 2>/dev/nu
 PC=$(awk '/^## /{sec=$0} sec=="## Para coordinador" && /^- \[ \]/' "$TAREAS" 2>/dev/null | wc -l)   # notas para el coordinador
 ADELANTE=$(git -C "$REPO" rev-list --count '@{u}..HEAD' 2>/dev/null || echo "?")   # commits sin subir
 [ "$ADELANTE" = 0 ] || AVISOS+=("repo con $ADELANTE commits sin subir a GitHub")
+SES_AYER=$(awk -F, -v d="$AYER" 'NR>1 && $1==d && $3!~/^previo/ {printf "\n  · %s %s (US$%.4f, %s)", $2, substr($3,1,70), $6, $7}' "$GASTO")   # una línea por sesión de ayer
 ULT=$(git -C "$REPO" log -1 --date=format:'%d/%m %H:%M' --format='%cd: %s' 2>/dev/null | cut -c1-70)
 EN_COLA=$(ls -1 "$COLA"/*.txt 2>/dev/null | wc -l)    # avisos que no han salido
 
@@ -59,7 +60,8 @@ MSG="[nodo-ia] Reporte $HOY $(date +%H:%M)
 Equipo: encendido $UP · CPU $T °C · disco $DISCO % · RAM libre $RAM GB · guardián $GUARD · SMART $SMART_TXT
 Respaldo: $RESP
 API: ayer US\$$G_AYER ($N_AYER sesiones) · mes US\$$G_MES de $TOPE_MES_USD ($PCT %) · saldo est. US\$$SALDO
-Agente: $PEND tareas pendientes · $PC notas para coordinador · último commit $ULT"
+Agente: $PEND tareas pendientes · $PC notas para coordinador · último commit $ULT
+Sesiones de ayer:${SES_AYER:- ninguna}"
 [ "$EN_COLA" = 0 ] || MSG="$MSG
 ($EN_COLA avisos atrasados en cola; salen enseguida)"
 if [ "${#AVISOS[@]}" -eq 0 ]; then MSG="$MSG
@@ -77,7 +79,7 @@ touch "$MARCA"                                        # hoy ya no se repite
     [ -s "$RF" ] || printf '# Reportes diarios de nodo-ia · %s\n\nLos escribe `rutinas/reporte-diario.sh` (costo de API cero). Mismo texto que el Telegram.\n' "$(date +%Y-%m)" > "$RF"
     printf '\n## %s\n```\n%s\n```\n' "$HOY" "$MSG" >> "$RF"
     cd "$REPO" && git add REPORTES && git commit -qm "Reporte diario $HOY" -- REPORTES \
-        && for i in 1 2 3; do git push -q 2>>"$LOG" && break; sleep 30; done   # sin red: sube con la próxima
+        && subir_repo 2>>"$LOG"   # sin red: sube con la próxima
 ) 9> "$EST/sesion.lock"
 find "$EST" -maxdepth 1 -name 'reporte-*' -mtime +7 -delete   # limpia marcas viejas
 log "reporte $HOY: ${#AVISOS[@]} alertas"
