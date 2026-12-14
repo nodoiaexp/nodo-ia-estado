@@ -20,3 +20,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-13,10:00,(H06-1) Publicaciones por giro: escribe `NEGOCIO/s3-flujo-caja/publicaciones-gir,claude-haiku-5-5,15,0.010700,success
 2026-12-13,16:00,(H06-2) Objeciones: escribe `NEGOCIO/s3-flujo-caja/objeciones.md` con 8 respuest,claude-haiku-5-5,20,0.016900,success
 2026-12-14,10:00,(H06-3) Video corto: escribe `NEGOCIO/s3-flujo-caja/guion-video.md`: guion de 30,claude-haiku-5-5,9,0.007100,success
+2026-12-14,16:00,(H06-4) Primer cliente paso a paso: escribe `NEGOCIO/s3-flujo-caja/primer-client,claude-haiku-5-5,31,0.026700,success
