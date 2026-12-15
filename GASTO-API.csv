@@ -22,3 +22,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-14,10:00,(H06-3) Video corto: escribe `NEGOCIO/s3-flujo-caja/guion-video.md`: guion de 30,claude-haiku-5-5,9,0.007100,success
 2026-12-14,16:00,(H06-4) Primer cliente paso a paso: escribe `NEGOCIO/s3-flujo-caja/primer-client,claude-haiku-5-5,31,0.026700,success
 2026-12-15,10:00,(H06-5) Grupos: escribe `NEGOCIO/s3-flujo-caja/grupos-criterios.md`: criterios p,claude-haiku-5-5,7,0.007900,success
+2026-12-15,16:00,(H06-6) Mejoras a la página: lee `PRODUCTOS/flujo-caja/sitio/cuerpo.html` y esc,claude-haiku-5-5,8,0.009700,success
