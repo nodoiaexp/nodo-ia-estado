@@ -12,7 +12,7 @@ Para Jorge: publica solo en grupos donde la promoción esté permitida (criterio
 >
 > Más info y plantilla vacía: https://nodoiaexp.github.io
 >
-> Texto hecho con IA.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 ## 2. Tienda de abarrotes o papelería
 
@@ -22,7 +22,7 @@ Para Jorge: publica solo en grupos donde la promoción esté permitida (criterio
 >
 > Información y plantilla vacía: https://nodoiaexp.github.io
 >
-> Texto hecho con IA.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 ## 3. Estética
 
@@ -32,7 +32,7 @@ Para Jorge: publica solo en grupos donde la promoción esté permitida (criterio
 >
 > Más info: https://nodoiaexp.github.io
 >
-> Texto hecho con IA.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 ## 4. Despacho de servicios
 
@@ -42,7 +42,7 @@ Para Jorge: publica solo en grupos donde la promoción esté permitida (criterio
 >
 > Más info y plantilla vacía: https://nodoiaexp.github.io
 >
-> Texto hecho con IA.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 ## 5. Tienda en línea
 
@@ -52,4 +52,4 @@ Para Jorge: publica solo en grupos donde la promoción esté permitida (criterio
 >
 > Información: https://nodoiaexp.github.io
 >
-> Texto hecho con IA.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.

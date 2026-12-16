@@ -4,7 +4,7 @@
 **Tiempo de entrega:** 3 días hábiles desde que llegan anticipo + datos completos.
 **Base técnica:** `PRODUCTOS/flujo-caja/` (plantilla, demo y generador). Fuente del generador: PC Ubuntu `~/nodo-ia-admin/producto-s3/generar_tablero.py`.
 
-> Elaborado por un sistema de inteligencia artificial con verificaciones automáticas. No es asesoría fiscal ni contable.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. No es asesoría fiscal ni contable.
 
 ## Qué recibe el cliente
 1. **Libro de Excel (.xlsx) armado con sus datos**, que abre también en Google Sheets. Sin macros. Hojas:

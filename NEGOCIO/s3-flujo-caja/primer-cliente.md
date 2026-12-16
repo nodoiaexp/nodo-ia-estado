@@ -1,6 +1,6 @@
 # S3 · Primer cliente, paso a paso (del "me interesa" a la entrega)
 
-> Elaborado por un sistema de inteligencia artificial con verificaciones automáticas. No es asesoría fiscal ni contable. Base: `ENTREGABLE.md`, `qa-entrega.md`, `faq.md`.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. No es asesoría fiscal ni contable. Base: `ENTREGABLE.md`, `qa-entrega.md`, `faq.md`.
 
 ## Reparto de roles
 
@@ -25,7 +25,7 @@ Jorge envía el cuestionario. Espera la respuesta; no hay seguimiento antes de 3
 
 Agente: llena `NEGOCIO/plantillas/cotizacion.md` con los datos del cliente. Precio: MX$2,800 + IVA (IVA MX$448) = **MX$3,248**. Anticipo 50 % = MX$1,624 por SPEI. Vigencia 15 días naturales. Incluye aviso de IA. Marca los campos de Jorge (nombre, RFC) como pendientes.
 
-Mensaje para Jorge (adjuntar la cotización revisada y firmada por Jorge):
+Mensaje para Jorge (adjuntar la cotización preparada por el agente; Jorge solo completa sus datos fiscales):
 > Hola {{NOMBRE_CONTACTO}}, gracias por sus respuestas. Le adjunto la cotización del tablero de flujo de caja:
 > - Precio: MX$2,800 + IVA (MX$448) = **MX$3,248**. Pago: anticipo 50 % (MX$1,624) al aceptar; saldo MX$1,624 al entregar. CFDI por cada pago.
 > - Entrega: 3 días hábiles después del anticipo y los datos completos. Incluye libro de Excel, nota de hallazgos y guía de uso; dudas por correo.

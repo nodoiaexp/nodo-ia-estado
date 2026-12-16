@@ -2,7 +2,7 @@
 
 Fuente: `PRODUCTOS/flujo-caja/sitio/cuerpo.html` (solo lectura; no se editó el HTML).
 Objetivo: que un dueño de pyme entienda en 10 s qué recibe, cuánto cuesta y cómo pedirlo.
-Cada cambio es texto exacto **antes → después**. Hecho con asistencia de inteligencia artificial; revisar antes de publicar.
+Cada cambio es texto exacto **antes → después**. Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. Jorge decide qué cambios aplicar antes de publicar.
 
 ---
 

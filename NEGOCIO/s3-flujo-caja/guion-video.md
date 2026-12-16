@@ -13,14 +13,14 @@ Visual: fondo papel claro (#f7f8f5), texto tinta oscura (#16202a), tablero simpl
 | 3 | 7–11 s | Marzo: compra de refrigerador de MX$48 mil | Muestra la fila de marzo sin color aún. |
 | 4 | 11–15 s | Marzo: saldo −MX$3 mil → ROJO | Celda de marzo en rojo. |
 | 5 | 15–19 s | ¿Y si lo pasa a junio? | Pausa; la flecha o texto "junio" resalta. |
-| 6 | 19–23 s | Junio: todo el año queda en VERDE | Fila completa en verde. |
+| 6 | 19–23 s | Junio: en este ejemplo, los 12 meses quedan en VERDE | Fila completa en verde. Ilustración ficticia, no resultado garantizado. |
 | 7 | 23–27 s | Tablero de flujo de caja a 12 meses, con tus cifras. MX$2,800 + IVA | Sin promesas de ahorro ni de resultados. |
-| 8 | 27–30 s | nodoiaexp.github.io · Video hecho con IA | Cierre: enlace y aviso de IA, ambos legibles. |
+| 8 | 27–30 s | nodoiaexp.github.io · Elaborado con asistencia de inteligencia artificial y verificaciones automáticas | Cierre: enlace y aviso de IA en dos líneas, ambos legibles. |
 
 ---
 
 **Texto para la descripción (copiar al publicar):**
-Ejemplo ficticio. Tablero de flujo de caja a 12 meses, MX$2,800 + IVA. Información: https://nodoiaexp.github.io. Video hecho con IA.
+Ejemplo ficticio. Tablero de flujo de caja a 12 meses, MX$2,800 + IVA. Información: https://nodoiaexp.github.io. Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 **Sin:** voz, rostro, persona que "revisa" o "asesora", "nuestro equipo", promesas de ahorro, asesoría fiscal o contable, nada del sector industrial (zona INSEINH).
 
