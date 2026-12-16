@@ -106,7 +106,24 @@ nodo-ia · {{CORREO_PRIVACIDAD}}
 ---
 *Guía elaborada con asistencia de inteligencia artificial.*
 
+## Última corrida (2026-12-16, sesión H07-1)
+
+Comandos: `qa_tablero.py --demo` sobre `tablero-flujo-caja-demo.xlsx` y `qa_tablero.py` sobre `tablero-flujo-caja-plantilla.xlsx`.
+
+**Demo** (código de salida 0): `Resumen: 14 pasan, 0 fallan, 1 avisos de 15`.
+Solo AVISO en la 11 (262 fórmulas sin valor calculado; saldos y semáforo no verificados numéricamente).
+
+**Plantilla** (código de salida 1): `Resumen: 12 pasan, 1 fallan, 2 avisos de 15`.
+- FALLA 02: nombre del cliente sigue "Mi negocio". Esperado en la plantilla; bloquea el envío hasta llenar el nombre real.
+- AVISO 04: saldo inicial 0, confirmar con el cliente.
+- AVISO 11: 273 fórmulas sin valor calculado (mismo límite que en el demo).
+
+**Verificación 11 (AVISO), qué significa:**
+1. El script comprobó que las fórmulas existen y no tienen errores visibles, pero el archivo no trae valores calculados.
+2. Por eso no pudo confirmar saldos ni semáforo; eso requiere recalcular con LibreOffice o revisar a mano.
+3. No es una falla del tablero. Antes de entregar a un cliente real, el recálculo debe quedar en PASA o revisarse a mano.
+
 ## Pendientes antes de la primera entrega real
-- Primera corrida del script (aún sin ejecutar en este equipo; requiere permiso para `python3`).
+- Primera corrida del script: hecha el 2026-12-16 (ver "Última corrida"). Demo sin fallas; plantilla con la falla esperada del nombre.
 - Recálculo numérico (verificación 11): requiere LibreOffice o un motor de fórmulas; hoy no está instalado.
 - `plantilla-hallazgos.md` (H05-4) para el adjunto de la nota.
