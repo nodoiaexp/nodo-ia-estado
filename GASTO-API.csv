@@ -25,3 +25,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-15,16:00,(H06-6) Mejoras a la página: lee `PRODUCTOS/flujo-caja/sitio/cuerpo.html` y esc,claude-haiku-5-5,8,0.009700,success
 2026-12-16,10:00,(H07-1) QA real: corre `python3 PRODUCTOS/flujo-caja/qa_tablero.py --demo PRODUC,claude-haiku-5-5,12,0.010100,success
 2026-12-16,16:00,(H07-2) Coherencia H06: lee los archivos que dejaron H06-1..6 y compáralos con ,claude-haiku-5-5,31,0.034200,success
+2026-12-17,10:00,(H07-3) Kit de arranque para Jorge: escribe `NEGOCIO/s3-flujo-caja/arranque-sema,claude-haiku-5-5,9,0.013300,success
