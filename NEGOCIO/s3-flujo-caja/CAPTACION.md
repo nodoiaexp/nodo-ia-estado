@@ -11,7 +11,7 @@
 ## Canal (por orden; todo lo manda Jorge desde sus cuentas, con aviso de IA)
 | # | Canal | Qué hace Jorge | Tiempo | Meta 14 días |
 |---|---|---|---|---|
-| 1 | **Red directa por WhatsApp** | Mandar el mensaje de `mensajes.md` a 15–20 dueños o administradores de negocios que conoce (comercio, servicios, restaurantes). **No a clientes de INSEINH** (evita conflicto) | 30 min | 5 respuestas, 2 plantillas pedidas |
+| 1 | **Red directa por WhatsApp** | Mensaje personal de `mensajes.md`, uno por persona y con su nombre, a dueños o administradores de negocios que Jorge conoce (comercio, servicios, restaurantes): hasta 3 por semana (ver `arranque-semana-1.md`), 15–20 en total a lo largo de varias semanas. Nunca listas de difusión ni envíos masivos. **No a clientes de INSEINH** (evita conflicto) | 30 min | 5 respuestas, 2 plantillas pedidas |
 | 2 | **Su contador y 2–3 contadores conocidos** | Enseñar el demo; pedir que lo recomienden a clientes que preguntan "¿me alcanza?". Sin comisión por ahora | 20 min | 1 referido |
 | 3 | **Una publicación** en su Facebook o LinkedIn personal | Pegar el texto de `mensajes.md` con captura del demo | 10 min | 3 plantillas pedidas |
 | 4 | **Grupos locales de emprendedores** (solo donde las reglas permiten ofertas) | Una publicación por grupo, máximo 3 grupos, sin repetir | 15 min | — |

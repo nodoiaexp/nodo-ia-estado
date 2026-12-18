@@ -1,6 +1,6 @@
 # Nota de hallazgos · S3 Tablero de flujo de caja
 
-> Elaborado por un sistema de inteligencia artificial con verificaciones automáticas. No es asesoría fiscal ni contable; cualquier tema de impuestos se revisa con su contador.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. No es asesoría fiscal ni contable; cualquier tema de impuestos se revisa con su contador.
 
 **Plantilla (llene los {{campos}} con el tablero del cliente).**
 
@@ -58,4 +58,4 @@ Datos del demo (`PRODUCTOS/flujo-caja/tablero-flujo-caja-demo.xlsx`): saldo inic
 2. **Calendario de pagos:** preguntar a su contador si el pago anual de impuestos puede dividirse o cambiar de fecha. Mover solo el retiro del dueño (MX$10,000) no basta: pasaría el problema a mayo o junio.
 3. **Colchón:** no retirar MX$3,350 del saldo entre enero y abril; con eso abril cierra en el colchón de MX$60,000. Revisar si el colchón de MX$60,000 (un mes de pagos fijos) le da tranquilidad.
 
-Aviso: elaborado por un sistema de inteligencia artificial con verificaciones automáticas. No es asesoría fiscal ni contable.
+Aviso: Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. No es asesoría fiscal ni contable.
