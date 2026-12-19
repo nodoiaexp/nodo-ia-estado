@@ -1,6 +1,6 @@
 # S3 · QA y entrega del tablero de flujo de caja
 
-> Elaborado por un sistema de inteligencia artificial con verificaciones automáticas. No es asesoría fiscal ni contable.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. No es asesoría fiscal ni contable.
 
 Base: `ENTREGABLE.md`. Script: `PRODUCTOS/flujo-caja/qa_tablero.py` (solo biblioteca estándar).
 
@@ -75,7 +75,7 @@ Atentamente,
 nodo-ia · {{CORREO_PRIVACIDAD}}
 
 ---
-*Este correo y sus adjuntos fueron elaborados con asistencia de inteligencia artificial.*
+*Este correo y sus adjuntos: elaborados con asistencia de inteligencia artificial y verificaciones automáticas.*
 
 > Antes de enviar: quitar las llaves `{{ }}` y el bloque de pago si el anticipo aún no está registrado.
 
@@ -104,7 +104,7 @@ nodo-ia · {{CORREO_PRIVACIDAD}}
 **Dudas:** responda al correo de entrega. Sin videollamada.
 
 ---
-*Guía elaborada con asistencia de inteligencia artificial.*
+*Guía elaborada con asistencia de inteligencia artificial y verificaciones automáticas.*
 
 ## Última corrida (2026-12-16, sesión H07-1)
 

@@ -8,8 +8,8 @@ MX$2,800 más IVA, total **MX$3,248** (precios en pesos mexicanos). Se paga en d
 (MX$1,624) para empezar y saldo de 50 % al entregar.
 
 **2. ¿El precio incluye IVA?**
-No se cobra aparte: el IVA (16 %) está desglosado en la cotización. Si cambia la cotización, prevalece la que
-firmaste.
+No. El precio es MX$2,800 más IVA (16 %): total MX$3,248, desglosado en la cotización y en el CFDI. Si cambia
+la cotización, prevalece la que aceptaste.
 
 **3. ¿Me darán factura (CFDI)?**
 Sí. Emitimos CFDI a tu nombre después de recibir cada pago. Para eso necesitamos tus datos fiscales antes del
@@ -27,7 +27,9 @@ Salidas y Flujo. También abre en Google Sheets. Incluye una nota de hallazgos d
 justos, qué los causa y 3 acciones posibles. Puedes pedir hasta 2 escenarios (por ejemplo, ventas −15 %).
 
 **6. ¿Qué pasa después de la entrega?**
-Tienes 15 días naturales para pedir correcciones de errores del libro o de datos mal capturados, sin costo. Una
+Tienes 15 días naturales para pedir, sin costo, correcciones de errores del libro, incluido cualquier error
+nuestro al pasar tus respuestas del cuestionario al libro. No cubre datos que nos diste incorrectos ni cambios de
+alcance (términos de servicio, §6). Una
 vez pagado el total, el libro es tuyo. Al terminar el servicio, eliminamos tus archivos de trabajo, salvo que
 pidas otra cosa por escrito. La actualización mensual no está incluida y se cotiza aparte.
 

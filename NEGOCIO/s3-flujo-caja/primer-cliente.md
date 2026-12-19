@@ -75,4 +75,4 @@ Aviso de IA · IVA desglosado · sin promesas de ahorro · sin "nuestro equipo" 
 ## Pendientes que afectan este flujo
 
 - Garantía: `faq.md` dice "datos mal capturados" y `terminos-servicio.md` §6.2 excluye datos incorrectos del cliente. Hasta resolver H06-2, los mensajes no prometen corregir datos del cliente.
-- Cancelación: `terminos-servicio.md` §9 es [PROPUESTA]; ningún mensaje promete devolver anticipo.
+- Cancelación (`terminos-servicio.md` §9, decidido 2026-12-19): antes de la entrega se devuelve el anticipo completo por SPEI en máx. 10 días hábiles; después de entregar no hay devolución, aplica la garantía de 15 días.

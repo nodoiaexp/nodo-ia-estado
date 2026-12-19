@@ -66,4 +66,4 @@ Nombre del negocio: __________  Giro: __________  Mes en que quiere empezar el t
 
 **Cómo se usan sus respuestas:** solo para armar su tablero de flujo de caja y la nota de hallazgos, según el aviso de privacidad (borrador pendiente de revisión). **Qué no es este servicio:** no es asesoría fiscal, contable ni jurídica, y no conecta con sus bancos. El tablero es una herramienta de planeación con los datos que usted nos da.
 
-*Trabajo elaborado por un sistema de inteligencia artificial con verificaciones automáticas.*
+*Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.*
