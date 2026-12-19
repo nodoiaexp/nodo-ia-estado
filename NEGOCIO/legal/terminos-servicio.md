@@ -76,10 +76,12 @@ datos personales de terceros.
    por escrito o que la ley exija conservarlos.
 
 ## 9. Cancelación y anticipo
-1. El cliente puede cancelar antes de que inicie el trabajo y se le devuelve el anticipo **menos** el costo de API y
-   las comisiones ya causadas. [PROPUESTA]
-2. Si el cliente cancela después de iniciar, el anticipo no se devuelve, salvo que el trabajo no iniciado sea
-   reasignable. [PROPUESTA]
+1. Mientras no se haya entregado el tablero (o el entregable de que se trate), el cliente puede cancelar por
+   escrito y nodo-ia le devuelve el anticipo completo por SPEI a la cuenta de origen, a más tardar en **10 días
+   hábiles** desde la solicitud. El CFDI del anticipo se cancela o se corrige con el comprobante que corresponda.
+   (Decisión de Jorge, 2026-12-19.)
+2. Una vez entregado el entregable, no hay devolución del anticipo ni del saldo; aplica la garantía de corrección
+   de la sección 6.
 3. Si nodo-ia no puede cumplir el servicio por causas propias, devuelve el anticipo o acuerda un nuevo plazo por
    escrito.
 
