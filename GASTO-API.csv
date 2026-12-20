@@ -28,3 +28,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-17,10:00,(H07-3) Kit de arranque para Jorge: escribe `NEGOCIO/s3-flujo-caja/arranque-sema,claude-haiku-5-5,9,0.013300,success
 2026-12-19,10:00,(H08-1) Cotización lista: con `NEGOCIO/plantillas/cotizacion.md` `ENTREGABLE.md,claude-haiku-5-5,15,0.015400,success
 2026-12-19,16:00,(H08-2) Revisar respuestas: escribe `NEGOCIO/s3-flujo-caja/validar-respuestas.md,claude-haiku-5-5,10,0.010200,success
+2026-12-20,10:00,(H08-3) Contadores: escribe `NEGOCIO/s3-flujo-caja/contadores.md`: kit para el c,claude-haiku-5-5,12,0.011700,success
