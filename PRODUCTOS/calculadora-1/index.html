@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Cuántos días tarda su negocio en cobrar? · Calculadora</title>
-<meta name="description" content="Calcule cuántos días tarda su negocio en cobrar y cuánto dinero tiene atrapado en cuentas por cobrar. Elaborada con asistencia de IA; resultado orientativo.">
+<meta name="description" content="Calcule cuántos días tarda su negocio en cobrar y cuánto dinero tiene atrapado en cuentas por cobrar. Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.">
 <style>
   :root { color-scheme: light; }
   * { box-sizing: border-box; }
@@ -55,9 +55,9 @@
   <noscript><p class="sin-js">Esta calculadora necesita JavaScript activado para calcular.</p></noscript>
 
   <h1>¿Cuántos días tarda su negocio en cobrar?</h1>
-  <p class="sub">Calcule cuánto dinero tiene atrapado en cuentas por cobrar y cuánto podría liberar si cobra más rápido. Toma un minuto.</p>
+  <p class="sub">Calcule cuánto dinero tiene atrapado en cuentas por cobrar. Toma un minuto.</p>
 
-  <p class="aviso" role="note"><strong>Aviso:</strong> Calculadora elaborada con asistencia de inteligencia artificial. Resultado orientativo; no es asesoría fiscal, contable ni financiera, y no sustituye a su contador.</p>
+  <p class="aviso" role="note"><strong>Aviso:</strong> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. Resultado orientativo; no es asesoría fiscal, contable ni financiera, y no sustituye a su contador.</p>
 
   <form id="f" novalidate autocomplete="off">
     <div class="panel">
@@ -121,8 +121,8 @@
   <section class="cta" aria-labelledby="cta-t">
     <h2 id="cta-t">¿Quiere ver este dinero en un tablero de 12 meses?</h2>
     <p>Armamos un tablero de flujo de caja con sus datos: saldos mensuales, cobros pendientes y el primer mes que quedaría bajo su colchón. Servicio de nodo-ia, MX$2,800 + IVA (MX$3,248), 3 días hábiles. Anticipo de 50 % por transferencia SPEI y CFDI.</p>
-    <p><a class="btn btn-primario" href="mailto:nodoiaexp@gmail.com?subject=Tablero%20de%20flujo%20de%20caja">Pedir mi tablero de flujo de caja</a></p>
-    <p class="aviso-chico">Elaborado con asistencia de inteligencia artificial. Precio con IVA desglosado como arriba; no es asesoría fiscal ni contable. No se promete ningún ahorro ni resultado.</p>
+    <p><a class="btn btn-primario" href="https://nodoiaexp.github.io">Ver cómo pedir mi tablero de flujo de caja</a></p>
+    <p class="aviso-chico">Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. Precio con IVA desglosado como arriba; no es asesoría fiscal ni contable. No se promete ningún ahorro ni resultado.</p>
   </section>
 </main>
 
@@ -264,18 +264,18 @@
     }
 
     if (L > 0) {
-      res.appendChild(parrafo(['Si cobra en ' + M + ' días, podría liberar aprox. ', { b: 'MX$' + fmt(L) }, ' de efectivo.']));
+      res.appendChild(parrafo(['Frente a su meta de ' + M + ' días, la diferencia en cuentas por cobrar es aprox. ', { b: 'MX$' + fmt(L) }, ' (referencia, no garantía).']));
     } else {
-      res.appendChild(parrafo(['Ya cobra dentro de su meta; no hay efectivo por liberar con esta referencia.']));
+      res.appendChild(parrafo(['Ya cobra dentro de su meta; no hay diferencia en cuentas por cobrar frente a esta referencia.']));
     }
 
-    res.appendChild(parrafo(['Cada día que reduzca su plazo de cobro libera aprox. ', { b: 'MX$' + fmt(dL) }, '.']));
+    res.appendChild(parrafo(['Cada día de menos en su plazo equivale a aprox. ', { b: 'MX$' + fmt(dL) }, ' en cuentas por cobrar (referencia).']));
 
     if (K !== null) {
       res.appendChild(parrafo(['El dinero atrapado le cuesta aprox. ', { b: 'MX$' + fmt(K) }, ' al año a una tasa de ' + String(T) + ' %.']));
     }
 
-    var pie = parrafo(['Resultado orientativo, calculado con asistencia de IA. No es asesoría fiscal, contable ni financiera.']);
+    var pie = parrafo(['Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. Resultado orientativo. No es asesoría fiscal, contable ni financiera.']);
     pie.className = 'pie';
     res.appendChild(pie);
   }

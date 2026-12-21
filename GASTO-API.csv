@@ -30,3 +30,4 @@ fecha,hora,tarea,modelo,turnos,costo_usd,resultado
 2026-12-19,16:00,(H08-2) Revisar respuestas: escribe `NEGOCIO/s3-flujo-caja/validar-respuestas.md,claude-haiku-5-5,10,0.010200,success
 2026-12-20,10:00,(H08-3) Contadores: escribe `NEGOCIO/s3-flujo-caja/contadores.md`: kit para el c,claude-haiku-5-5,12,0.011700,success
 2026-12-20,16:00,(H08-4) Comentarios públicos: escribe `NEGOCIO/s3-flujo-caja/comentarios-public,claude-haiku-5-5,14,0.012000,success
+2026-12-21,10:00,(H08-5) Textos de la calculadora: lee `PRODUCTOS/calculadora-1/index.html` y cor,claude-haiku-5-5,17,0.015200,success
