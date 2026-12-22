@@ -26,7 +26,7 @@ Usted no necesita enviarnos datos de su cliente.
 
 ## Mensaje para el contador (≤80 palabras, lo manda Jorge)
 
-> Hola {{nombre}}, soy Jorge. Ofrezco a dueños de negocios pequeños un tablero de flujo de caja a 12 meses: un libro de Excel con sus cifras que muestra en qué meses podría faltarles efectivo. Lo arma una IA y ninguna persona lo revisa antes de entregarlo. No es contabilidad, impuestos ni asesoría fiscal. Precio MX$2,800 + IVA. Si algún cliente te pregunta "¿me alcanza?", ¿puedes pasarle esta info? https://nodoiaexp.github.io Elaborado con asistencia de inteligencia artificial.
+> Hola {{nombre}}, soy Jorge. Ofrezco a dueños de negocios pequeños un tablero de flujo de caja a 12 meses: un libro de Excel con sus cifras que muestra en qué meses podría faltarles efectivo. Lo arma una IA y ninguna persona lo revisa antes de entregarlo. No es contabilidad, impuestos ni asesoría fiscal. Precio MX$2,800 + IVA. Si algún cliente te pregunta "¿me alcanza?", ¿puedes pasarle esta info? https://nodoiaexp.github.io Elaborado con asistencia de inteligencia artificial y verificaciones automáticas.
 
 ## Notas para Jorge (no van al contador)
 - Antes de enviar: confirmar que la página ya esté publicada. Si no, quitar el enlace y dejar solo el correo.

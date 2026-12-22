@@ -1,6 +1,6 @@
 # Preguntas frecuentes · Tablero de flujo de caja (S3)
 
-> Elaborado con asistencia de inteligencia artificial. El tablero lo arma una IA a partir de los datos que nos das.
+> Elaborado con asistencia de inteligencia artificial y verificaciones automáticas. El tablero lo arma una IA a partir de los datos que nos das.
 > No es asesoría fiscal, contable ni jurídica. Ejemplos ficticios.
 
 **1. ¿Cuánto cuesta?**
@@ -29,8 +29,7 @@ justos, qué los causa y 3 acciones posibles. Puedes pedir hasta 2 escenarios (p
 **6. ¿Qué pasa después de la entrega?**
 Tienes 15 días naturales para pedir, sin costo, correcciones de errores del libro, incluido cualquier error
 nuestro al pasar tus respuestas del cuestionario al libro. No cubre datos que nos diste incorrectos ni cambios de
-alcance (términos de servicio, §6). Una
-vez pagado el total, el libro es tuyo. Al terminar el servicio, eliminamos tus archivos de trabajo, salvo que
+alcance (términos de servicio, §6). Una vez pagado el total, el libro es tuyo. Al terminar el servicio, eliminamos tus archivos de trabajo, salvo que
 pidas otra cosa por escrito. La actualización mensual no está incluida y se cotiza aparte.
 
 **7. ¿Me van a explicar el tablero en una llamada?**
@@ -48,9 +47,9 @@ un error, lo corregimos dentro de la garantía de 15 días, y te conviene contra
 registros antes de decidir algo.
 
 **10. ¿Qué pasa si cambio de opinión?**
-Si cancelas antes de que empiece el trabajo, te devolvemos el anticipo menos el costo de API y las comisiones
-ya causadas. Si cancelas después de iniciar, el anticipo no se devuelve, salvo que el trabajo no iniciado pueda
-reasignarse. Los términos completos están en `NEGOCIO/legal/terminos-servicio.md`.
+Si cancelas por escrito antes de que te entreguemos el tablero, te devolvemos el anticipo completo por SPEI a tu
+cuenta de origen, a más tardar en 10 días hábiles. Una vez entregado, no hay devolución del anticipo ni del saldo;
+aplica la garantía de 15 días. Los términos completos están en `NEGOCIO/legal/terminos-servicio.md` (§9).
 
 ---
 

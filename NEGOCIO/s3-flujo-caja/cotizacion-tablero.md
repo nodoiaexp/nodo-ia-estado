@@ -19,7 +19,7 @@
 | 2 | Nota de hallazgos: 3 meses críticos, causas y 3 acciones posibles | PDF de 1 página o correo |
 | 3 | Guía de uso paso a paso (aprox. 15 min al mes) | PDF o correo |
 
-- **Garantía de corrección:** 15 días naturales después de la entrega, para errores del libro o de captura de datos.
+- **Garantía de corrección:** 15 días naturales después de la entrega, para errores del libro o de su captura en el libro. No cubre datos o insumos incorrectos entregados por el cliente (términos §6.2).
 - **Propiedad:** pasa al cliente al recibir el pago total.
 
 ## 4. Exclusiones
