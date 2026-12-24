@@ -8,3 +8,6 @@ nodo_ia_*
 guardian.env
 # Configuración y credenciales de Claude Code
 .claude/
+# Python y almacenamiento local de Apify
+__pycache__/
+PRODUCTOS/apify/*/storage/

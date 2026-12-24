@@ -1,0 +1,27 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "input": { "type": "string", "description": "Company as you wrote it" },
+      "found": { "type": "boolean", "description": "True when a website passed the minimum confidence" },
+      "website": { "type": ["string", "null"], "description": "Official website URL" },
+      "domain": { "type": ["string", "null"], "description": "Domain without www" },
+      "confidence": { "type": "integer", "description": "0 to 98" },
+      "source": { "type": ["string", "null"], "description": "wikidata, brreg, prh or name-guess" },
+      "evidence": { "type": "array", "items": { "type": "string" }, "description": "Why this website was accepted" },
+      "matchedName": { "type": ["string", "null"], "description": "Name in the source" },
+      "registryId": { "type": ["string", "null"], "description": "Official number (Norway and Finland)" },
+      "sourceUrl": { "type": ["string", "null"], "description": "Where the match can be checked" },
+      "alternatives": { "type": "array", "items": { "type": "string" }, "description": "Other candidate domains" },
+      "flags": { "type": "array", "items": { "type": "string" }, "description": "Warnings" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Websites",
+      "transformation": { "fields": ["input", "found", "website", "confidence", "source", "evidence", "flags"] },
+      "display": { "component": "table", "properties": { "website": { "format": "link" }, "found": { "format": "boolean" } } }
+    }
+  }
+}

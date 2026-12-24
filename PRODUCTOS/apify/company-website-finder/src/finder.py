@@ -1,0 +1,149 @@
+"""Decide el sitio oficial de una empresa y con qué confianza."""
+import re
+from dataclasses import asdict, dataclass, field
+
+from . import sources
+from .names import core, in_text, tokens
+from .sources import Candidate
+from .web import Api, ApiError, Page, Site, domain_of
+
+# Dominio nacional por país; el resto usa el código ISO en minúsculas
+TLDS = {"GB": ["co.uk"], "US": [], "MX": ["com.mx", "mx"], "BR": ["com.br"], "AU": ["com.au"], "NZ": ["co.nz"],
+        "JP": ["co.jp", "jp"], "KR": ["co.kr"], "ZA": ["co.za"], "AR": ["com.ar"], "CO": ["com.co", "co"],
+        "TR": ["com.tr"], "SG": ["com.sg"], "IN": ["in", "co.in"], "IL": ["co.il"]}
+TRUSTED = ("brreg", "prh", "wikidata")
+
+
+@dataclass
+class Result:
+    input: str
+    found: bool = False
+    website: str | None = None
+    domain: str | None = None
+    confidence: int = 0
+    source: str | None = None
+    evidence: list[str] = field(default_factory=list)
+    matchedName: str | None = None
+    registryId: str | None = None
+    sourceUrl: str | None = None
+    alternatives: list[str] = field(default_factory=list)
+    flags: list[str] = field(default_factory=list)
+
+    def row(self) -> dict:
+        return asdict(self)
+
+
+def guesses(name: str, country: str | None) -> list[Candidate]:
+    """Dominios que el propio nombre sugiere."""
+    words = core(name)
+    slugs = list(dict.fromkeys(["".join(words), "-".join(words)]))
+    endings = (TLDS.get(country, [country.lower()]) if country else []) + ["com"]
+    return [Candidate(f"https://{slug}.{end}/", "name-guess", name, 1.0)
+            for slug in slugs if 3 <= len(slug) <= 40 and slug.isascii() for end in endings]
+
+
+def has_id(number: str, text: str) -> bool:
+    """Busca el número de registro tolerando espacios, puntos y guiones."""
+    digits = re.sub(r"\D", "", number)
+    return bool(re.search(r"(?<!\d)" + r"[\s.\-]?".join(digits) + r"(?!\d)", text))
+
+
+def grade(name: str, country: str | None, candidate: Candidate, page: Page) -> tuple[int, list[str]]:
+    """Confianza de 0 a 98 y las razones."""
+    if page.state in ("dead", "parked"):
+        return 0, []
+    trusted = candidate.source in TRUSTED
+    evidence = [f"listed-in-{candidate.source}"] if trusted else ["domain-matches-name"]
+    in_title = in_text(name, page.title)
+    in_body = in_title or in_text(name, page.text)
+    if in_title:
+        evidence.append("name-in-title")
+    elif in_body:
+        evidence.append("name-on-page")
+    if candidate.registry_id and has_id(candidate.registry_id, page.text):
+        return 98, evidence + ["registry-number-on-page"]
+    if trusted:
+        points = 92 if in_title else 88 if in_body else 70
+        if page.state == "blocked":
+            points = 72
+        points -= round((1 - candidate.score) * 100)
+        if country and candidate.country and candidate.country != country:
+            points -= 30
+    else:
+        # Un nombre de una sola palabra se repite mucho: el dominio y el título no bastan
+        long_name = len(core(name)) >= 2 or len(tokens(name)) >= 2 and in_text_full(name, page)
+        local = bool(country) and domain_of(page.url or candidate.url).endswith("." + country.lower())
+        points = 0 if not in_title else 75 if long_name else 62 if local else 50
+    return max(points, 0), evidence
+
+
+def in_text_full(name: str, page: Page) -> bool:
+    """El nombre completo, con forma legal, aparece en la página."""
+    return f" {' '.join(tokens(name))} " in f" {' '.join(tokens(page.title + ' ' + page.text))} "
+
+
+class Finder:
+    def __init__(self, wikidata: Api, brreg: Api, prh: Api, site: Site, min_confidence: int = 60):
+        self.wikidata, self.brreg, self.prh, self.site = wikidata, brreg, prh, site
+        self.minimum = min_confidence
+
+    async def _candidates(self, name: str, country: str | None, flags: list[str]) -> list[Candidate]:
+        last = tokens(name)[-1]
+        jobs = []
+        if country == "NO" or not country and last == "asa":
+            jobs.append(("brreg", sources.brreg(self.brreg, name)))
+        if country == "FI" or not country and last in ("oy", "oyj"):
+            jobs.append(("prh", sources.prh(self.prh, name)))
+        jobs.append(("wikidata", sources.wikidata(self.wikidata, name, country)))
+        found = []
+        for label, job in jobs:
+            try:
+                found += await job
+            except ApiError:
+                flags.append(f"{label}-unavailable")
+        # Primero el mismo país, sin baja y con el nombre más parecido
+        return sorted(found, key=lambda c: (bool(country and c.country and c.country != country),
+                                            bool(c.flags), -c.score))
+
+    async def find(self, line: str, name: str, country: str | None) -> Result:
+        result = Result(line)
+        if not core(name):
+            result.flags.append("invalid-name")
+            return result
+        listed = await self._candidates(name, country, result.flags)
+        best, seen = None, {}
+        for group in (listed[:4], guesses(name, country)):
+            for candidate in group:
+                domain = domain_of(candidate.url)
+                if domain in seen:
+                    continue
+                page = await self.site.visit(candidate.url)
+                points, evidence = grade(name, country, candidate, page)
+                final = domain_of(page.url) if page.state == "ok" else domain
+                seen[domain] = seen[final] = points
+                if points and (best is None or points > best[0]):
+                    best = (points, evidence, candidate, page, final)
+                if best and best[0] >= 95:
+                    break
+            if best and best[0] >= self.minimum:  # las conjeturas solo se prueban si las fuentes no bastan
+                break
+        if best is None:
+            return result
+        points, evidence, candidate, page, final = best
+        # Dos empresas con el mismo nombre y sitios distintos: baja la confianza salvo prueba directa
+        rivals = [d for d, p in seen.items() if d != final and d != domain_of(candidate.url) and p >= points - 5]
+        if rivals and points < 95:
+            points -= 15
+            result.flags.append("ambiguous-name")
+        result.confidence = points
+        result.alternatives = [d for d, p in seen.items() if p and d not in (final, domain_of(candidate.url))][:3]
+        if points < self.minimum:
+            result.alternatives = [final, *result.alternatives][:3]
+            result.flags.append("low-confidence")
+            return result
+        result.found, result.domain, result.evidence = True, final, evidence
+        result.website = page.url if page.state == "ok" else candidate.url
+        result.source, result.matchedName = candidate.source, candidate.name
+        result.registryId, result.sourceUrl = candidate.registry_id, candidate.source_url or None
+        result.flags += candidate.flags + (["site-blocks-checks"] if page.state == "blocked" else [])
+        return result
