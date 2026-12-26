@@ -4,7 +4,7 @@ Turn a list of company names into official website URLs. Every website is checke
 
 ## What it does
 
-1. Looks for the company in open data: a built-in index of companies from Wikidata (35 countries), the Norwegian business register (Brreg) and the Finnish register (PRH).
+1. Looks for the company in open data: a built-in index of companies from Wikidata worldwide, the Norwegian business register (Brreg) and the Finnish register (PRH).
 2. If those have no answer, tries the domains the name itself suggests.
 3. Opens the home page and checks that it carries the company name. For Norway and Finland it also looks for the official registration number.
 4. Returns the website, a confidence score and the reasons behind it.

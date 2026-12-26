@@ -185,7 +185,7 @@ class Build(unittest.TestCase):
     def run_build(self, answer, seconds=100):
         db, waits = sqlite3.connect(":memory:"), []
         client = httpx.Client(transport=httpx.MockTransport(answer))
-        done = build_index.build(db, client, ["NO"], time.monotonic() + seconds, waits.append)
+        done = build_index.build(db, client, time.monotonic() + seconds, waits.append)
         return db, done, waits
 
     def test_builds_and_waits_when_told(self):
@@ -195,9 +195,10 @@ class Build(unittest.TestCase):
             calls.append(unquote_plus(request.content.decode()))
             if len(calls) == 1:
                 return httpx.Response(429, headers={"retry-after": "39"})
-            wd = "http://www.wikidata.org/entity/Q1"
-            return httpx.Response(200, text=f"c,n\n{wd},Orkla ASA\n" if "VALUES" in calls[-1]
-                                  else f"c,url\n{wd},https://www.orkla.no/\n")
+            wd, query = "http://www.wikidata.org/entity/", calls[-1]
+            text = (f"c,n\n{wd}Q1,Orkla ASA\n" if "VALUES" in query else f"k,iso\n{wd}Q20,NO\n" if "P297" in query
+                    else "n\n1\n" if "COUNT" in query else f"c,k,url\n{wd}Q1,{wd}Q20,https://www.orkla.no/\n")
+            return httpx.Response(200, text=text)
         db, done, waits = self.run_build(answer)
         self.assertTrue(done)
         self.assertEqual(waits[0], 39)

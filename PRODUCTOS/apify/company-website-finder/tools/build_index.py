@@ -1,6 +1,6 @@
 """Descarga de Wikidata (CC0) las empresas con sitio web y arma data/index.sqlite.
 
-Uso: python -m tools.build_index [--countries NO,FI,DE] [--minutes 50]
+Uso: python -m tools.build_index [--minutes 50]
 Se puede interrumpir: al repetir el comando sigue donde quedó. Hace una consulta a la vez, con pausas.
 """
 import argparse
@@ -13,17 +13,26 @@ import time
 import httpx
 
 from src.index import DEFAULT_PATH, SCHEMA, key
-from src.sources import COUNTRIES
 
 ENDPOINT = "https://query.wikidata.org/sparql"
 USER_AGENT = "CompanyWebsiteFinder-index/0.1 (sequential monthly open-data index build)"
 PROPS = ("P1454", "P452", "P414", "P1128")   # forma legal, sector, bolsa, empleados: propias de empresas
 LANGS = ("mul", "en", "es", "fr", "de", "it", "pt", "nl", "nb", "fi", "sv", "da", "pl", "cs", "tr")
-BATCH, PAUSE = 300, 1.5
+SLICE, BATCH, PAUSE = 50_000, 300, 1.0   # filas por tramo, empresas por consulta de nombres, segundos
 
 
-def sites_query(country_qid: str, prop: str) -> str:
-    return (f"SELECT DISTINCT ?c ?url WHERE {{ ?c wdt:P17 wd:{country_qid}; wdt:{prop} []; wdt:P856 ?url. "
+COUNTRIES = "SELECT ?k ?iso WHERE { ?k wdt:P297 ?iso }"
+
+
+def count_query(prop: str) -> str:
+    return f"SELECT (COUNT(*) AS ?n) WHERE {{ ?c wdt:{prop} ?x }}"
+
+
+def sites_query(prop: str, offset: int) -> str:
+    """Un tramo de la propiedad, con su sitio y país; sin empresas disueltas ni personas."""
+    return (f'SELECT ?c ?k ?url WHERE {{ hint:Query hint:optimizer "None". '
+            f"SERVICE bd:slice {{ ?c wdt:{prop} ?x . bd:serviceParam bd:slice.offset {offset} . "
+            f"bd:serviceParam bd:slice.limit {SLICE} . }} ?c wdt:P856 ?url . OPTIONAL {{ ?c wdt:P17 ?k }} "
             f"FILTER NOT EXISTS {{ ?c wdt:P576 [] }} FILTER NOT EXISTS {{ ?c wdt:P31 wd:Q5 }} }}")
 
 
@@ -55,20 +64,22 @@ def ask(client: httpx.Client, query: str, deadline: float, sleep=time.sleep) -> 
     raise TimeoutError
 
 
-def build(db: sqlite3.Connection, client: httpx.Client, countries: list[str], deadline: float, sleep=time.sleep) -> bool:
+def build(db: sqlite3.Connection, client: httpx.Client, deadline: float, sleep=time.sleep) -> bool:
     """Devuelve True si terminó todo. Cada paso se confirma por separado."""
     db.executescript(SCHEMA)
-    qid_of = {iso: qid for qid, iso in COUNTRIES.items()}
+    finished = {step for (step,) in db.execute("SELECT step FROM done WHERE step LIKE 'P%'")}
     try:
-        for iso in countries:
-            for prop in PROPS:
-                step = f"{iso}:{prop}"
-                if db.execute("SELECT 1 FROM done WHERE step = ?", (step,)).fetchone():
+        iso = {k.rsplit("/", 1)[1]: code for k, code in ask(client, COUNTRIES, deadline, sleep)}
+        for prop in PROPS:
+            total = int(ask(client, count_query(prop), deadline, sleep)[0][0])
+            for offset in range(0, total, SLICE):
+                step = f"{prop}:{offset}"
+                if step in finished:
                     continue
-                rows = ask(client, sites_query(qid_of[iso], prop), deadline, sleep)
+                rows = ask(client, sites_query(prop, offset), deadline, sleep)
                 with db:
                     db.executemany("INSERT OR IGNORE INTO company VALUES (?, ?, ?)",
-                                   [(c.rsplit("/", 1)[1], iso, url) for c, url in rows])
+                                   [(c.rsplit("/", 1)[1], iso.get(k.rsplit("/", 1)[-1], ""), url) for c, k, url in rows])
                     db.execute("INSERT INTO done VALUES (?)", (step,))
                 print(step, len(rows), flush=True)
         while True:
@@ -89,14 +100,13 @@ def build(db: sqlite3.Connection, client: httpx.Client, countries: list[str], de
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--countries", default=",".join(COUNTRIES.values()))
     parser.add_argument("--minutes", type=float, default=50)
     parser.add_argument("--output", default=str(DEFAULT_PATH))
     args = parser.parse_args()
     DEFAULT_PATH.parent.mkdir(exist_ok=True)
     db = sqlite3.connect(args.output)
     with httpx.Client(headers={"User-Agent": USER_AGENT}) as client:
-        complete = build(db, client, args.countries.upper().split(","), time.monotonic() + args.minutes * 60)
+        complete = build(db, client, time.monotonic() + args.minutes * 60)
     for table in ("company", "name"):
         print(table, db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0])
     if not complete:

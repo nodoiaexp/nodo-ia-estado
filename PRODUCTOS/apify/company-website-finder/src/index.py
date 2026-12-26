@@ -34,5 +34,5 @@ class Index:
         for qid, label, where, url in rows:
             if qid not in found and clean_url(url):
                 found[qid] = Candidate(clean_url(url), "wikidata", label, 1.0,
-                                       f"https://www.wikidata.org/wiki/{qid}", country=where)
+                                       f"https://www.wikidata.org/wiki/{qid}", country=where or None)
         return list(found.values())[:limit]
