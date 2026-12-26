@@ -1,18 +1,19 @@
 """Decide el sitio oficial de una empresa y con qué confianza."""
 import re
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 
 from . import sources
 from .index import Index
 from .names import core, in_text, tokens
 from .sources import Candidate
-from .web import Api, ApiError, Page, Site, domain_of, registrable
+from .web import Api, ApiError, Page, Site, domain_of, is_foreign, registrable
 
 # Dominio nacional por país; el resto usa el código ISO en minúsculas
 TLDS = {"GB": ["co.uk"], "US": [], "MX": ["com.mx", "mx"], "BR": ["com.br"], "AU": ["com.au"], "NZ": ["co.nz"],
         "JP": ["co.jp", "jp"], "KR": ["co.kr"], "ZA": ["co.za"], "AR": ["com.ar"], "CO": ["com.co", "co"],
         "TR": ["com.tr"], "SG": ["com.sg"], "IN": ["in", "co.in"], "IL": ["co.il"]}
 TRUSTED = ("brreg", "prh", "wikidata")
+GLOBAL = "global-domain"   # el .com de una empresa que la fuente lista con el dominio de otro país
 
 
 @dataclass
@@ -43,6 +44,19 @@ def guesses(name: str, country: str | None) -> list[Candidate]:
             for slug in slugs if 3 <= len(slug) <= 40 and slug.isascii() for end in endings]
 
 
+def main_site(name: str, country: str | None, candidate: Candidate) -> Candidate | None:
+    """Sitio principal probable cuando la fuente solo da una tienda, sección o versión de otro país."""
+    host = domain_of(candidate.url)
+    parent, slug = registrable(host), "".join(core(name))
+    if parent.split(".")[0].replace("-", "") != slug:   # el dominio no lleva el nombre: no se supone nada
+        return None
+    if host != parent:
+        return replace(candidate, url=f"https://{parent}/")
+    if is_foreign(host, country or candidate.country):
+        return replace(candidate, url=f"https://{parent.split('.')[0]}.com/", source=GLOBAL)
+    return None
+
+
 def has_id(number: str, text: str) -> bool:
     """Busca el número de registro tolerando espacios, puntos y guiones."""
     digits = re.sub(r"\D", "", number)
@@ -54,6 +68,9 @@ def grade(name: str, country: str | None, candidate: Candidate, page: Page) -> t
     if page.state in ("dead", "parked"):
         return 0, []
     trusted = candidate.source in TRUSTED
+    if candidate.source == GLOBAL:   # puede ser otra empresa: exige el nombre en el título
+        same = in_text(name, page.title) and not (country and candidate.country and candidate.country != country)
+        return (82, ["domain-matches-name", "name-in-title"]) if same else (0, [])
     evidence = [f"listed-in-{candidate.source}"] if trusted else ["domain-matches-name"]
     in_title = in_text(name, page.title)
     in_body = in_title or in_text(name, page.text)
@@ -74,8 +91,10 @@ def grade(name: str, country: str | None, candidate: Candidate, page: Page) -> t
         else:  # una página con bastante texto que no menciona a la empresa es mala señal
             points = 50 if page.state == "ok" and len(page.text) > 500 else 70
         points -= round((1 - candidate.score) * 100)
-        if country and candidate.country and candidate.country != country:
-            points -= 30
+        # Homónimo de otro país; si la fuente no dice el país, lo delata la terminación del sitio
+        other = candidate.country != country if candidate.country else is_foreign(domain_of(candidate.url), country)
+        if country and other:
+            points -= 45
     else:
         # Un nombre de una sola palabra se repite mucho: el dominio y el título no bastan
         long_name = len(core(name)) >= 2 or len(tokens(name)) >= 2 and in_text_full(name, page)
@@ -118,7 +137,10 @@ class Finder:
             return result
         listed = await self._candidates(name, country, result.flags)
         best, seen = None, {}
-        for group in (listed[:4], guesses(name, country)):
+        options = []
+        for candidate in listed[:4]:   # el sitio principal se prueba antes que la versión parcial
+            options += [c for c in (main_site(name, country, candidate), candidate) if c]
+        for group in (options, guesses(name, country)):
             for candidate in group:
                 domain = domain_of(candidate.url)
                 if domain in seen:
@@ -131,6 +153,9 @@ class Finder:
                 seen[domain] = seen[final] = points
                 if points and (best is None or points > best[0]):
                     best = (points, evidence, candidate, page, final)
+                # Con un buen sitio principal ya no hace falta la versión parcial de la misma empresa
+                if points >= 80 and candidate not in listed:
+                    seen.update({domain_of(c.url): 0 for c in listed if c.source_url == candidate.source_url})
                 if best and best[0] >= 95:
                     break
             if best and best[0] >= self.minimum:  # las conjeturas solo se prueban si las fuentes no bastan

@@ -108,13 +108,19 @@ def registrable(host: str) -> str:
     return ".".join(parts[-size:])
 
 
+def is_foreign(host: str, country: str | None) -> bool:
+    """True si el dominio es la terminación nacional de otro país. '.io', '.co' y similares se usan en todo el mundo."""
+    ending = host.rsplit(".", 1)[-1]
+    national = {"GB": "uk"}.get(country, (country or "").lower())
+    generic = {"io", "ai", "co", "me", "tv", "eu", "app", "cc", "fm", "ly", "gg", "to", "sh"}
+    return len(ending) == 2 and ending != national and (ending not in generic or host.count(".") > 1)
+
+
 def site_rank(url: str, country: str | None) -> tuple:
     """Orden entre varios sitios de una misma empresa: menor es mejor."""
     host, path = domain_of(url), urlsplit(url).path.strip("/")
     ending = host.rsplit(".", 1)[-1]
-    national = {"GB": "uk"}.get(country, (country or "").lower())
-    foreign = len(ending) == 2 and ending != national   # versión de otro país
-    return host != registrable(host), foreign, ending != "com", len(host), len(path), url
+    return host != registrable(host), is_foreign(host, country), ending != "com", len(host), len(path), url
 
 
 async def is_public(host: str) -> bool:

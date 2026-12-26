@@ -8,7 +8,7 @@
       "website": { "type": ["string", "null"], "description": "Official website URL" },
       "domain": { "type": ["string", "null"], "description": "Domain without www" },
       "confidence": { "type": "integer", "description": "0 to 98" },
-      "source": { "type": ["string", "null"], "description": "wikidata, brreg, prh or name-guess" },
+      "source": { "type": ["string", "null"], "description": "wikidata, brreg, prh, global-domain or name-guess" },
       "evidence": { "type": "array", "items": { "type": "string" }, "description": "Why this website was accepted" },
       "matchedName": { "type": ["string", "null"], "description": "Name in the source" },
       "registryId": { "type": ["string", "null"], "description": "Official number (Norway and Finland)" },

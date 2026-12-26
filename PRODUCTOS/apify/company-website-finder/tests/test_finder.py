@@ -167,6 +167,22 @@ class Find(unittest.TestCase):
         r = find(fake, "Delta", "US")
         self.assertEqual((r.website, r.confidence, r.flags), ("https://www.delta.com/", 92, []))
 
+    def test_partial_site_leads_to_main_site(self):
+        sites = {"shop.lulu.com": page("Lulu"), "lulu.com": page("Lulu")}
+        r = find(Fake(sites, [("Q1", "Lulu", "CA", "https://shop.lulu.com/")]), "Lulu", "CA")
+        self.assertEqual((r.domain, r.confidence, r.flags), ("lulu.com", 92, []))
+        sites = {"rappi.com.mx": page("Rappi"), "rappi.com": page("Rappi")}
+        known = [("Q1", "Rappi", "CO", "https://rappi.com.mx/")]
+        self.assertEqual(find(Fake(sites, known), "Rappi", "CO").domain, "rappi.com")
+        sites["rappi.com"] = page("Another business")
+        self.assertNotEqual(find(Fake(sites, known), "Rappi", "CO").domain, "rappi.com")
+
+    def test_foreign_ending_reveals_namesake(self):
+        for country in ("JP", ""):   # con país en la fuente, y sin él
+            fake = Fake({"clip-cor.co.jp": page("Clip")}, [("Q1", "Clip", country, "https://clip-cor.co.jp/")])
+            self.assertFalse(find(fake, "Clip", "MX").found)
+            self.assertTrue(find(fake, "Clip", "JP").found)
+
     def test_redirect_inside_same_domain_keeps_main_site(self):
         sites = {"www.pizza.no": {"status": 302, "headers": {"location": "https://order.pizza.no/"}},
                  "order.pizza.no": page("Pizza")}

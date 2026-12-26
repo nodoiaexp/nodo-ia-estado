@@ -24,10 +24,12 @@ Proyecto vigente desde 2026-12-22 (aprobado por Jorge). Regla para construir: co
 4. Revisar la ficha en una ventana privada.
 
 ### Listas de prueba
-En `company-website-finder/tests/`: `benchmark.csv` (32 empresas, sirve para corregir) y `holdout.csv` (42 empresas distintas, escritas antes de correrlas; no se ajusta el código a ellas).
+En `company-website-finder/tests/`: `benchmark.csv` (32) y `benchmark2.csv` (42) sirven para corregir. `holdout.csv` (48) decide: se escribe antes de correrla y, si se ajusta el código con ella, pasa a ser de corrección y se escribe otra.
 
 | Fecha | Lista | Correctos / encontrados | No encontrados | Costo | Segundos |
 |---|---|---|---|---|---|
 | 2026-12-26 | benchmark, v1 | 22 / 28 (79 %) | 2 | US$0.0006 | 24 |
+| 2026-12-26 | benchmark, v2 (en nodo-ia) | 29 / 29 | 1 | | |
+| 2026-12-26 | benchmark2 como lista nueva, v2 (en nodo-ia) | 33 / 36 (92 %) | 4 | | |
 
-La v1 fallaba al elegir entre varios sitios de la misma empresa (`de.delta.com`, `equinor.ar`). Ahora prefiere el dominio principal.
+La v1 fallaba al elegir entre varios sitios de la misma empresa (`de.delta.com`, `equinor.ar`). Ahora prefiere el dominio principal. La v2 fallaba con homónimos de otro país y con empresas que Wikidata solo lista con una tienda o un dominio nacional.

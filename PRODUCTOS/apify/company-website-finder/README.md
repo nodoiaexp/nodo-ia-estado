@@ -55,6 +55,8 @@ Flags to watch: `ambiguous-name` (several companies share the name), `site-block
 
 When a company has several sites, the main global domain is preferred over country versions and subdomains.
 
+If open data only lists another country's site and the matching `.com` carries the company name, the `.com` is returned with source `global-domain` and confidence 82.
+
 ## Limits
 
 - Small local businesses outside Norway and Finland are often missing from open data, so many will not be found.
