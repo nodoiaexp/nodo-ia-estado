@@ -5,6 +5,7 @@ import httpx
 from apify import Actor
 
 from .finder import Finder, Result
+from .index import Index
 from .names import parse_line
 from .web import USER_AGENT, Api, Site
 
@@ -60,7 +61,7 @@ async def main() -> None:
 
         headers = {"User-Agent": USER_AGENT, "Accept-Encoding": "gzip, deflate"}
         async with httpx.AsyncClient(headers=headers) as client:
-            finder = Finder(Api(client, 0.25), Api(client, 0.1), Api(client, 0.25), Site(client),
+            finder = Finder(Index(), Api(client, 0.1), Api(client, 0.25), Site(client),
                             int(data.get("minConfidence") or 60))
             found = await process(lines, data.get("country"), finder, push)
         await Actor.set_status_message(f"Done: {found} websites found for {len(lines)} companies.")

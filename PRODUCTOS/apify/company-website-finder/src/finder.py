@@ -3,6 +3,7 @@ import re
 from dataclasses import asdict, dataclass, field
 
 from . import sources
+from .index import Index
 from .names import core, in_text, tokens
 from .sources import Candidate
 from .web import Api, ApiError, Page, Site, domain_of
@@ -83,8 +84,8 @@ def in_text_full(name: str, page: Page) -> bool:
 
 
 class Finder:
-    def __init__(self, wikidata: Api, brreg: Api, prh: Api, site: Site, min_confidence: int = 60):
-        self.wikidata, self.brreg, self.prh, self.site = wikidata, brreg, prh, site
+    def __init__(self, index: Index, brreg: Api, prh: Api, site: Site, min_confidence: int = 60):
+        self.index, self.brreg, self.prh, self.site = index, brreg, prh, site
         self.minimum = min_confidence
 
     async def _candidates(self, name: str, country: str | None, flags: list[str]) -> list[Candidate]:
@@ -94,8 +95,7 @@ class Finder:
             jobs.append(("brreg", sources.brreg(self.brreg, name)))
         if country == "FI" or not country and last in ("oy", "oyj"):
             jobs.append(("prh", sources.prh(self.prh, name)))
-        jobs.append(("wikidata", sources.wikidata(self.wikidata, name, country)))
-        found = []
+        found = self.index.lookup(name, country)
         for label, job in jobs:
             try:
                 found += await job

@@ -27,7 +27,7 @@ class ApiError(Exception):
 class Api:
     """Cliente JSON de una fuente, con ritmo máximo y respeto de Retry-After."""
 
-    def __init__(self, client: httpx.AsyncClient, interval: float, retries: int = 3):
+    def __init__(self, client: httpx.AsyncClient, interval: float, retries: int = 2):
         self.client, self.interval, self.retries = client, interval, retries
         self.lock = asyncio.Lock()
         self.next_at = 0.0
@@ -55,7 +55,7 @@ class Api:
                     raise ApiError(f"HTTP {status}")
                 if response is not None and response.headers.get("retry-after", "").isdigit():
                     wait = max(wait, int(response.headers["retry-after"]))
-                if wait > 60:
+                if wait > 20:
                     raise ApiError("source asked for a long pause")
                 self.next_at = time.monotonic() + wait
         raise ApiError("source unavailable")

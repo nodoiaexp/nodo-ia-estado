@@ -1,46 +1,47 @@
 """Pruebas sin red: las fuentes y los sitios se simulan."""
 import asyncio
 import json
+import sqlite3
+import time
 import unittest
-from urllib.parse import parse_qs
+from urllib.parse import unquote_plus
 
 import httpx
 
 from src.finder import Finder, has_id
+from src.index import SCHEMA, Index, key
 from src.main import process, unique
 from src.names import core, in_text, parse_line, similarity
 from src.web import Api, Site, clean_url, extract
+from tools import build_index
 
 
-def entity(label, url, country="Q30", **claims):
-    def claim(value):
-        return [{"rank": "normal", "mainsnak": {"snaktype": "value", "datavalue": {"value": value}}}]
-    return {"labels": {"en": {"value": label}}, "aliases": {},
-            "claims": {"P856": claim(url), "P17": claim({"id": country}), "P452": claim({"id": "Q1"}),
-                       **{k: claim(v) for k, v in claims.items()}}}
+def index(rows):
+    """Índice temporal en memoria: (id, nombre, país, sitio)."""
+    built = Index.__new__(Index)
+    built.db = sqlite3.connect(":memory:")
+    built.db.executescript(SCHEMA)
+    for qid, name, country, url in rows:
+        built.db.execute("INSERT INTO company VALUES (?, ?, ?)", (qid, country, url))
+        built.db.execute("INSERT INTO name VALUES (?, ?, ?)", (key(name), qid, name))
+    return built
 
 
 class Fake:
     """Internet de mentira."""
 
-    def __init__(self, sites=None, entities=None, units=None, companies=None, wikidata_status=200):
-        self.sites, self.entities = sites or {}, entities or {}
+    def __init__(self, sites=None, known=(), units=None, companies=None, prh_status=200):
+        self.sites, self.index = sites or {}, index(known)
         self.units, self.companies = units or [], companies or []
-        self.wikidata_status, self.calls = wikidata_status, []
+        self.prh_status, self.calls = prh_status, []
 
     def __call__(self, request):
-        host, query = request.url.host, parse_qs(request.url.query.decode())
+        host = request.url.host
         self.calls.append(str(request.url))
-        if host == "www.wikidata.org":
-            if self.wikidata_status != 200:
-                return httpx.Response(self.wikidata_status)
-            if query["action"] == ["query"]:
-                return httpx.Response(200, json={"query": {"search": [{"title": q} for q in self.entities]}})
-            return httpx.Response(200, json={"entities": self.entities})
         if host == "data.brreg.no":
             return httpx.Response(200, json={"_embedded": {"enheter": self.units}})
         if host == "avoindata.prh.fi":
-            return httpx.Response(200, json={"companies": self.companies})
+            return httpx.Response(self.prh_status, json={"companies": self.companies})
         answer = self.sites.get(host)
         if request.url.path == "/robots.txt":
             return httpx.Response(200, text=answer["robots"]) if answer and "robots" in answer else httpx.Response(404)
@@ -57,7 +58,7 @@ def find(fake, name, country=None, minimum=60):
     async def go():
         async with httpx.AsyncClient(transport=httpx.MockTransport(fake)) as client:
             api = Api(client, 0, retries=0)
-            return await Finder(api, api, api, Site(client, public), minimum).find(name, name, country)
+            return await Finder(fake.index, api, api, Site(client, public), minimum).find(name, name, country)
     return asyncio.run(go())
 
 
@@ -109,7 +110,7 @@ class Web(unittest.TestCase):
 
 class Find(unittest.TestCase):
     def test_wikidata_verified(self):
-        fake = Fake({"www.siemens.com": page("Siemens - Home")}, {"Q1": entity("Siemens", "https://www.siemens.com/", "Q183")})
+        fake = Fake({"www.siemens.com": page("Siemens - Home")}, [("Q1", "Siemens", "DE", "https://www.siemens.com/")])
         r = find(fake, "Siemens AG", "DE")
         self.assertTrue(r.found)
         self.assertEqual((r.domain, r.source, r.confidence), ("siemens.com", "wikidata", 92))
@@ -134,14 +135,14 @@ class Find(unittest.TestCase):
         self.assertFalse(find(Fake(sites, companies=[company(endDate="2011-01-01")]), "Sauna Oy").found)
 
     def test_wrong_country_is_not_returned(self):
-        fake = Fake({"www.delta.com": page("Delta")}, {"Q1": entity("Delta", "https://www.delta.com")})
+        fake = Fake({"www.delta.com": page("Delta")}, [("Q1", "Delta", "US", "https://www.delta.com")])
         r = find(fake, "Delta", "MX", 65)
         self.assertFalse(r.found)
         self.assertEqual(r.alternatives[0], "delta.com")
 
     def test_namesakes_lower_confidence(self):
         fake = Fake({"a.com": page("Apex"), "b.com": page("Apex")},
-                    {"Q1": entity("Apex", "https://a.com"), "Q2": entity("Apex", "https://b.com")})
+                    [("Q1", "Apex", "US", "https://a.com"), ("Q2", "Apex", "US", "https://b.com")])
         r = find(fake, "Apex")
         self.assertIn("ambiguous-name", r.flags)
         self.assertEqual(r.confidence, 77)
@@ -158,7 +159,7 @@ class Find(unittest.TestCase):
 
     def test_robots_is_respected(self):
         site = {**page("Siemens"), "robots": "User-agent: *\nDisallow: /"}
-        fake = Fake({"www.siemens.com": site}, {"Q1": entity("Siemens", "https://www.siemens.com/")})
+        fake = Fake({"www.siemens.com": site}, [("Q1", "Siemens", "DE", "https://www.siemens.com/")])
         r = find(fake, "Siemens")
         self.assertEqual(r.confidence, 72)
         self.assertIn("site-blocks-checks", r.flags)
@@ -167,17 +168,48 @@ class Find(unittest.TestCase):
     def test_redirect_to_internal_host_is_refused(self):
         site = {"status": 302, "headers": {"location": "https://internal.example.com/"}}
         fake = Fake({"www.siemens.com": site, "internal.example.com": page("Siemens")},
-                    {"Q1": entity("Siemens", "https://www.siemens.com/")})
+                    [("Q1", "Siemens", "DE", "https://www.siemens.com/")])
         self.assertFalse(find(fake, "Siemens").found)
         self.assertFalse([c for c in fake.calls if "internal.example.com" in c])
 
     def test_source_down_is_flagged(self):
-        r = find(Fake(wikidata_status=503), "Blue River")
+        r = find(Fake(prh_status=503), "Blue River Oy")
         self.assertFalse(r.found)
-        self.assertIn("wikidata-unavailable", r.flags)
+        self.assertIn("prh-unavailable", r.flags)
 
     def test_invalid_name(self):
         self.assertEqual(find(Fake(), "***").flags, ["invalid-name"])
+
+
+class Build(unittest.TestCase):
+    def run_build(self, answer, seconds=100):
+        db, waits = sqlite3.connect(":memory:"), []
+        client = httpx.Client(transport=httpx.MockTransport(answer))
+        done = build_index.build(db, client, ["NO"], time.monotonic() + seconds, waits.append)
+        return db, done, waits
+
+    def test_builds_and_waits_when_told(self):
+        calls = []
+
+        def answer(request):
+            calls.append(unquote_plus(request.content.decode()))
+            if len(calls) == 1:
+                return httpx.Response(429, headers={"retry-after": "39"})
+            wd = "http://www.wikidata.org/entity/Q1"
+            return httpx.Response(200, text=f"c,n\n{wd},Orkla ASA\n" if "VALUES" in calls[-1]
+                                  else f"c,url\n{wd},https://www.orkla.no/\n")
+        db, done, waits = self.run_build(answer)
+        self.assertTrue(done)
+        self.assertEqual(waits[0], 39)
+        built = Index.__new__(Index)
+        built.db = db
+        self.assertEqual(built.lookup("Orkla", "NO")[0].url, "https://www.orkla.no/")
+
+    def test_gives_up_before_deadline_and_keeps_nothing_partial(self):
+        cut = httpx.Response(200, text="c,url\nx\njava.util.concurrent.TimeoutException")
+        db, done, _ = self.run_build(lambda request: cut, seconds=3)
+        self.assertFalse(done)
+        self.assertEqual(db.execute("SELECT COUNT(*) FROM done").fetchone()[0], 0)
 
 
 class Run(unittest.TestCase):

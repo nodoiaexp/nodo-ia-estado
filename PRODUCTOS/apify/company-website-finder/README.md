@@ -4,7 +4,7 @@ Turn a list of company names into official website URLs. Every website is checke
 
 ## What it does
 
-1. Looks for the company in open data: Wikidata worldwide, the Norwegian business register (Brreg) and the Finnish register (PRH).
+1. Looks for the company in open data: a built-in index of companies from Wikidata (35 countries), the Norwegian business register (Brreg) and the Finnish register (PRH).
 2. If those have no answer, tries the domains the name itself suggests.
 3. Opens the home page and checks that it carries the company name. For Norway and Finland it also looks for the official registration number.
 4. Returns the website, a confidence score and the reasons behind it.
@@ -50,7 +50,7 @@ One row per company. This is an illustration of the format:
 | 70 to 75 | Listed in open data but the site could not confirm it, or a domain guess whose title carries the full name |
 | Below 60 | Reported as not found, with the candidate under `alternatives` |
 
-Flags to watch: `ambiguous-name` (several companies share the name), `site-blocks-checks`, `dissolved`, `bankrupt`, `winding-up`, `low-confidence`, `wikidata-unavailable`.
+Flags to watch: `ambiguous-name` (several companies share the name), `site-blocks-checks`, `bankrupt`, `winding-up`, `low-confidence`, `brreg-unavailable`, `prh-unavailable`.
 
 ## Limits
 
@@ -60,7 +60,7 @@ Flags to watch: `ambiguous-name` (several companies share the name), `site-block
 
 ## Data sources
 
-- [Wikidata](https://www.wikidata.org/), CC0.
+- [Wikidata](https://www.wikidata.org/), CC0, through an index refreshed periodically.
 - Contains data under the Norwegian licence for Open Government data ([NLOD 2.0](https://data.norge.no/nlod/en/2.0)) distributed by [Brønnøysundregistrene](https://data.brreg.no/).
 - [Finnish Patent and Registration Office (PRH) open data](https://avoindata.prh.fi/en), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 

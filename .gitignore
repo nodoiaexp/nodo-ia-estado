@@ -11,3 +11,4 @@ guardian.env
 # Python y almacenamiento local de Apify
 __pycache__/
 PRODUCTOS/apify/*/storage/
+PRODUCTOS/apify/*/data/
