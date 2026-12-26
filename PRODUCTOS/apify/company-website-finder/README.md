@@ -59,6 +59,8 @@ If open data only lists another country's site and the matching `.com` carries t
 
 ## Limits
 
+- In our own test (December 2026, 57 mostly large, well-known companies not used to tune the tool), it returned 50 websites: 48 right and 2 wrong. The other 7 came back as not found. Smaller companies will do worse.
+- A wrong match can still have high confidence, usually a sister brand (for example a racing team instead of its parent company). Check important rows.
 - Small local businesses outside Norway and Finland are often missing from open data, so many will not be found.
 - One-word names without a country are the most likely to be confused.
 - Only the home page is read, and `robots.txt` is respected.

@@ -4,7 +4,7 @@ Proyecto vigente desde 2026-12-22 (aprobado por Jorge). Regla para construir: co
 
 ## 1. company-website-finder: del nombre de la empresa a su sitio web
 
-**Estado:** construida; faltan armar el índice, la prueba completa con datos reales y la cuenta de Apify.
+**Estado (2026-12-26):** índice armado y cuenta lista. La v4 pasó la medición en nodo-ia por poco margen; falta repetirla en Apify antes de publicar.
 
 **Prueba real parcial (2026-12-25).** Los registros responden bien, pero solo dieron sitio en 6 de 16 empresas; de 1,000 sociedades noruegas (AS), 69 traen sitio web. La API en vivo de Wikidata respondió 429 tras muy pocas consultas. Por eso se usa un índice propio, `data/index.sqlite`, que no se sube al repo.
 
@@ -32,5 +32,8 @@ En `company-website-finder/tests/`: `benchmark.csv` (32), `benchmark2.csv` (42) 
 | 2026-12-26 | benchmark, v2 (en nodo-ia) | 29 / 29 | 1 | | |
 | 2026-12-26 | benchmark2 como lista nueva, v2 (en nodo-ia) | 33 / 36 (92 %) | 4 | | |
 | 2026-12-26 | benchmark3 como lista nueva, v3 (en nodo-ia) | 41 / 44 (93 %) | 2 | | |
+| 2026-12-26 | holdout, lista nueva, v4 (en nodo-ia) | 48 / 50 (96 %) | 7 | | |
 
-La v1 fallaba al elegir entre varios sitios de la misma empresa (`de.delta.com`, `equinor.ar`). Ahora prefiere el dominio principal. La v2 fallaba con homónimos de otro país y con empresas que Wikidata solo lista con una tienda o un dominio nacional.
+La v1 fallaba al elegir entre varios sitios de la misma empresa (`de.delta.com`, `equinor.ar`). Ahora prefiere el dominio principal. La v2 fallaba con homónimos de otro país y con empresas que Wikidata solo lista con una tienda o un dominio nacional. La v3 cambiaba el sitio correcto por la versión del país desde donde corría.
+
+Errores conocidos de la v4: Red Bull (dio el equipo de carreras, sin advertencia), Rolls-Royce Holdings (dio la marca de autos, marcado como ambiguo) y Liverpool (dio el sitio corporativo). Con 50 sitios la muestra es chica: el acierto real puede quedar algo abajo de 95 %.
