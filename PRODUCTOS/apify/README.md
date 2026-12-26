@@ -20,8 +20,8 @@ Proyecto vigente desde 2026-12-22 (aprobado por Jorge). Regla para construir: co
 0. Armar el índice: `CONTACT=<contacto> python3 -m tools.build_index` (una consulta a la vez, con pausas; si se corta, repetir el comando y continúa). Renovarlo cada mes.
 1. Con `APIFY_TOKEN` en el entorno, `python3 -m tools.deploy` sube el Actor como privado, lo construye y corre `tests/benchmark.csv`.
 2. Publicar solo si de los encontrados al menos 95 % son correctos. Anotar aquí aciertos, errores, no encontrados, tiempo y costo.
-3. Precio: evento `website-found`, US$0.001 por sitio encontrado; no encontrado, gratis. Mantenerlo solo si el cómputo cuesta menos de 25 % del ingreso.
-4. Marcar pública, con categoría de generación de prospectos, y revisar la ficha en una ventana privada.
+3. `python3 -m tools.publish --yes` pone el precio y la hace pública. Precio: evento `website-found`, US$0.001 por sitio encontrado; no encontrado, gratis. Mantenerlo solo si el cómputo cuesta menos de 25 % del ingreso.
+4. Revisar la ficha en una ventana privada.
 
 ### Lista de prueba
 `company-website-finder/tests/benchmark.csv`: 30 empresas conocidas y 2 inventadas, con los dominios aceptados.
