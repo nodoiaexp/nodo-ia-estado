@@ -12,7 +12,7 @@ from src.finder import Finder, has_id
 from src.index import SCHEMA, Index, key
 from src.main import process, unique
 from src.names import core, in_text, parse_line, similarity
-from src.web import Api, Site, clean_url, extract
+from src.web import Api, Site, clean_url, extract, registrable
 from tools import build_index
 
 
@@ -22,8 +22,8 @@ def index(rows):
     built.db = sqlite3.connect(":memory:")
     built.db.executescript(SCHEMA)
     for qid, name, country, url in rows:
-        built.db.execute("INSERT INTO company VALUES (?, ?, ?)", (qid, country, url))
-        built.db.execute("INSERT INTO name VALUES (?, ?, ?)", (key(name), qid, name))
+        built.db.execute("INSERT OR IGNORE INTO company VALUES (?, ?, ?)", (qid, country, url))
+        built.db.execute("INSERT OR IGNORE INTO name VALUES (?, ?, ?)", (key(name), qid, name))
     return built
 
 
@@ -95,6 +95,10 @@ class Web(unittest.TestCase):
         for bad in ("", "ftp://a.com", "https://localhost", "https://a.com:8080", "http://u:p@a.com", "http://[x"):
             self.assertIsNone(clean_url(bad), bad)
 
+    def test_registrable(self):
+        for host, expected in (("de.delta.com", "delta.com"), ("shop.a.co.uk", "a.co.uk"), ("ab.no", "ab.no")):
+            self.assertEqual(registrable(host), expected)
+
     def test_extract(self):
         title, text = extract("<title>A &amp; B</title><meta property='og:site_name' content=\"L'Oreal\">"
                               "<script>secret</script><p>Hi</p>")
@@ -157,11 +161,28 @@ class Find(unittest.TestCase):
         fake = Fake({"blueriver.com": page("Blue River", "This domain is for sale. Buy this domain")})
         self.assertFalse(find(fake, "Blue River").found)
 
+    def test_main_site_is_preferred(self):
+        urls = ["https://de.delta.com/", "https://delta.jp/", "https://www.delta.com/", "https://www.delta.com/mx"]
+        fake = Fake({"www.delta.com": page("Delta")}, [("Q1", "Delta", "US", u) for u in urls])
+        r = find(fake, "Delta", "US")
+        self.assertEqual((r.website, r.confidence, r.flags), ("https://www.delta.com/", 92, []))
+
+    def test_redirect_inside_same_domain_keeps_main_site(self):
+        sites = {"www.pizza.no": {"status": 302, "headers": {"location": "https://order.pizza.no/"}},
+                 "order.pizza.no": page("Pizza")}
+        self.assertEqual(find(Fake(sites, [("Q1", "Pizza", "NO", "https://www.pizza.no/")]), "Pizza").domain, "pizza.no")
+
+    def test_unrelated_page_does_not_compete(self):
+        sites = {"www.lego.com": {"status": 403}, "other.fr": page("Army", "text " * 200)}
+        r = find(Fake(sites, [("Q1", "Lego", "FR", "https://other.fr/"), ("Q2", "Lego", "DK", "https://www.lego.com/")]), "Lego")
+        self.assertEqual((r.domain, r.confidence), ("lego.com", 80))
+        self.assertNotIn("ambiguous-name", r.flags)
+
     def test_robots_is_respected(self):
         site = {**page("Siemens"), "robots": "User-agent: *\nDisallow: /"}
         fake = Fake({"www.siemens.com": site}, [("Q1", "Siemens", "DE", "https://www.siemens.com/")])
         r = find(fake, "Siemens")
-        self.assertEqual(r.confidence, 72)
+        self.assertEqual(r.confidence, 80)
         self.assertIn("site-blocks-checks", r.flags)
         self.assertNotIn("https://www.siemens.com/", fake.calls)
 

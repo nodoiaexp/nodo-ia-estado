@@ -58,11 +58,12 @@ def deploy(client: ApifyClient, config: dict) -> str:
     return actor_id
 
 
-def benchmark(client: ApifyClient, actor_id: str) -> None:
-    with open(ROOT / "tests" / "benchmark.csv", encoding="utf-8") as file:
+def benchmark(client: ApifyClient, actor_id: str, filename: str) -> None:
+    print("##", filename)
+    with open(ROOT / "tests" / filename, encoding="utf-8") as file:
         expected = {row["company"]: row["domains"].split() for row in csv.DictReader(file)}
     run = client.actor(actor_id).call(run_input={"companies": list(expected)}, memory_mbytes=256,
-                                      run_timeout=timedelta(minutes=10), max_total_charge_usd=Decimal("1"),
+                                      run_timeout=timedelta(minutes=10), max_total_charge_usd=Decimal("0.5"),
                                       wait_duration=timedelta(minutes=12), logger=None)
     right = wrong = missed = 0
     for row in client.dataset(run.default_dataset_id).iterate_items():
@@ -85,7 +86,8 @@ def main() -> None:
         actor_id = client.actor(f"{client.user().get().username}/{config['name']}").get().id
     else:
         actor_id = deploy(client, config)
-    benchmark(client, actor_id)
+    for filename in ("benchmark.csv", "holdout.csv"):
+        benchmark(client, actor_id, filename)
 
 
 if __name__ == "__main__":

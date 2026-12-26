@@ -94,6 +94,29 @@ def domain_of(url: str) -> str:
     return host.removeprefix("www.")
 
 
+# Segundos niveles que funcionan como terminación (co.uk, com.mx...)
+SECOND_LEVEL = {"co", "com", "net", "org", "gob", "gov", "ac", "edu", "or", "ne"}
+# Perfiles en plataformas: no son el sitio de la empresa
+PLATFORMS = {"facebook.com", "instagram.com", "linkedin.com", "twitter.com", "x.com", "youtube.com", "tiktok.com",
+             "wikipedia.org", "archive.org", "google.com", "t.me"}
+
+
+def registrable(host: str) -> str:
+    """Dominio que se compra: 'de.delta.com' -> 'delta.com', 'a.b.co.uk' -> 'b.co.uk'."""
+    parts = host.lower().split(".")
+    size = 3 if len(parts) > 2 and len(parts[-1]) == 2 and parts[-2] in SECOND_LEVEL else 2
+    return ".".join(parts[-size:])
+
+
+def site_rank(url: str, country: str | None) -> tuple:
+    """Orden entre varios sitios de una misma empresa: menor es mejor."""
+    host, path = domain_of(url), urlsplit(url).path.strip("/")
+    ending = host.rsplit(".", 1)[-1]
+    national = {"GB": "uk"}.get(country, (country or "").lower())
+    foreign = len(ending) == 2 and ending != national   # versión de otro país
+    return host != registrable(host), foreign, ending != "com", len(host), len(path), url
+
+
 async def is_public(host: str) -> bool:
     """Evita visitar direcciones internas (la lista de nombres viene de terceros)."""
     try:

@@ -4,7 +4,7 @@ from pathlib import Path
 
 from .names import core
 from .sources import Candidate
-from .web import clean_url
+from .web import PLATFORMS, clean_url, domain_of, registrable, site_rank
 
 DEFAULT_PATH = Path(__file__).resolve().parent.parent / "data" / "index.sqlite"
 SCHEMA = """
@@ -30,9 +30,15 @@ class Index:
         rows = self.db.execute(
             "SELECT c.qid, n.name, c.country, c.url FROM name n JOIN company c USING (qid) WHERE n.key = ? "
             "ORDER BY c.country IS NOT ?, c.qid, c.url", (key(name), country))
-        found = {}
+        groups: dict[str, list] = {}
         for qid, label, where, url in rows:
-            if qid not in found and clean_url(url):
-                found[qid] = Candidate(clean_url(url), "wikidata", label, 1.0,
-                                       f"https://www.wikidata.org/wiki/{qid}", country=where or None)
-        return list(found.values())[:limit]
+            url = clean_url(url)
+            if url and registrable(domain_of(url)) not in PLATFORMS:
+                groups.setdefault(qid, []).append((label, where, url))
+        found = []
+        for qid, options in groups.items():
+            label, where, _ = options[0]   # la consulta ya pone primero el país pedido
+            url = min((o[2] for o in options), key=lambda u: site_rank(u, country or where))
+            found.append(Candidate(url, "wikidata", label, 1.0, f"https://www.wikidata.org/wiki/{qid}",
+                                   country=where or None))
+        return found[:limit]

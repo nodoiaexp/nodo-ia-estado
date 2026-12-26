@@ -23,5 +23,11 @@ Proyecto vigente desde 2026-12-22 (aprobado por Jorge). Regla para construir: co
 3. `python3 -m tools.publish --yes` pone el precio y la hace pública. Precio: evento `website-found`, US$0.001 por sitio encontrado; no encontrado, gratis. Mantenerlo solo si el cómputo cuesta menos de 25 % del ingreso.
 4. Revisar la ficha en una ventana privada.
 
-### Lista de prueba
-`company-website-finder/tests/benchmark.csv`: 30 empresas conocidas y 2 inventadas, con los dominios aceptados.
+### Listas de prueba
+En `company-website-finder/tests/`: `benchmark.csv` (32 empresas, sirve para corregir) y `holdout.csv` (42 empresas distintas, escritas antes de correrlas; no se ajusta el código a ellas).
+
+| Fecha | Lista | Correctos / encontrados | No encontrados | Costo | Segundos |
+|---|---|---|---|---|---|
+| 2026-12-26 | benchmark, v1 | 22 / 28 (79 %) | 2 | US$0.0006 | 24 |
+
+La v1 fallaba al elegir entre varios sitios de la misma empresa (`de.delta.com`, `equinor.ar`). Ahora prefiere el dominio principal.

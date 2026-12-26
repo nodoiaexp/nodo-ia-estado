@@ -6,7 +6,7 @@ from . import sources
 from .index import Index
 from .names import core, in_text, tokens
 from .sources import Candidate
-from .web import Api, ApiError, Page, Site, domain_of
+from .web import Api, ApiError, Page, Site, domain_of, registrable
 
 # Dominio nacional por país; el resto usa el código ISO en minúsculas
 TLDS = {"GB": ["co.uk"], "US": [], "MX": ["com.mx", "mx"], "BR": ["com.br"], "AU": ["com.au"], "NZ": ["co.nz"],
@@ -64,9 +64,15 @@ def grade(name: str, country: str | None, candidate: Candidate, page: Page) -> t
     if candidate.registry_id and has_id(candidate.registry_id, page.text):
         return 98, evidence + ["registry-number-on-page"]
     if trusted:
-        points = 92 if in_title else 88 if in_body else 70
-        if page.state == "blocked":
-            points = 72
+        in_domain = "".join(core(name)) in domain_of(candidate.url).replace("-", "")
+        if in_domain:
+            evidence.append("domain-matches-name")
+        if in_title or in_body:
+            points = 92 if in_title else 88
+        elif in_domain:
+            points = 80
+        else:  # una página con bastante texto que no menciona a la empresa es mala señal
+            points = 50 if page.state == "ok" and len(page.text) > 500 else 70
         points -= round((1 - candidate.score) * 100)
         if country and candidate.country and candidate.country != country:
             points -= 30
@@ -120,6 +126,8 @@ class Finder:
                 page = await self.site.visit(candidate.url)
                 points, evidence = grade(name, country, candidate, page)
                 final = domain_of(page.url) if page.state == "ok" else domain
+                if registrable(final) == registrable(domain):   # otra versión del mismo sitio: se deja la original
+                    page.url, final = candidate.url, domain
                 seen[domain] = seen[final] = points
                 if points and (best is None or points > best[0]):
                     best = (points, evidence, candidate, page, final)
@@ -131,7 +139,8 @@ class Finder:
             return result
         points, evidence, candidate, page, final = best
         # Dos empresas con el mismo nombre y sitios distintos: baja la confianza salvo prueba directa
-        rivals = [d for d, p in seen.items() if d != final and d != domain_of(candidate.url) and p >= points - 5]
+        own = {registrable(final), registrable(domain_of(candidate.url))}
+        rivals = [d for d, p in seen.items() if registrable(d) not in own and p >= points - 5]
         if rivals and points < 95:
             points -= 15
             result.flags.append("ambiguous-name")
