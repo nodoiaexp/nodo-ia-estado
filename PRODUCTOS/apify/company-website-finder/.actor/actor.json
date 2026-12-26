@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "company-website-finder",
+  "title": "Company Website Finder - Name to Verified Domain",
+  "description": "Turn company names into official website URLs. Uses open data (Wikidata, Norwegian and Finnish business registers) and checks each home page. You pay only for websites found.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 1024,
+  "dockerfile": "./Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "storages": { "dataset": "./dataset_schema.json" }
+}
