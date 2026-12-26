@@ -1,11 +1,12 @@
 """Descarga de Wikidata (CC0) las empresas con sitio web y arma data/index.sqlite.
 
-Uso: python -m tools.build_index [--minutes 50]
+Uso: CONTACT=correo-o-pagina python -m tools.build_index [--minutes 50]
 Se puede interrumpir: al repetir el comando sigue donde quedó. Hace una consulta a la vez, con pausas.
 """
 import argparse
 import csv
 import io
+import os
 import sqlite3
 import sys
 import time
@@ -15,7 +16,6 @@ import httpx
 from src.index import DEFAULT_PATH, SCHEMA, key
 
 ENDPOINT = "https://query.wikidata.org/sparql"
-USER_AGENT = "CompanyWebsiteFinder-index/0.1 (sequential monthly open-data index build)"
 PROPS = ("P1454", "P452", "P414", "P1128")   # forma legal, sector, bolsa, empleados: propias de empresas
 LANGS = ("mul", "en", "es", "fr", "de", "it", "pt", "nl", "nb", "fi", "sv", "da", "pl", "cs", "tr")
 SLICE, BATCH, PAUSE = 50_000, 300, 1.0   # filas por tramo, empresas por consulta de nombres, segundos
@@ -103,9 +103,13 @@ def main() -> None:
     parser.add_argument("--minutes", type=float, default=50)
     parser.add_argument("--output", default=str(DEFAULT_PATH))
     args = parser.parse_args()
+    contact = os.environ.get("CONTACT")
+    if not contact:  # la política de robots de Wikimedia pide un contacto
+        sys.exit("Falta CONTACT: correo o página de contacto para Wikidata.")
+    agent = f"CompanyWebsiteFinder-index/0.1 ({contact}; sequential monthly open-data index build)"
     DEFAULT_PATH.parent.mkdir(exist_ok=True)
     db = sqlite3.connect(args.output)
-    with httpx.Client(headers={"User-Agent": USER_AGENT}) as client:
+    with httpx.Client(headers={"User-Agent": agent}) as client:
         complete = build(db, client, time.monotonic() + args.minutes * 60)
     for table in ("company", "name"):
         print(table, db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0])

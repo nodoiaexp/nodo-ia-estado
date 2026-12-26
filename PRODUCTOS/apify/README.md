@@ -17,7 +17,7 @@ Proyecto vigente desde 2026-12-22 (aprobado por Jorge). Regla para construir: co
 **Probar sin red:** `python3 -m unittest` dentro de la carpeta (requiere `pip install -r requirements.txt`).
 
 ### Publicar
-0. Armar el índice: `python3 -m tools.build_index` (una consulta a la vez, con pausas; si se corta, repetir el comando y continúa). Renovarlo cada mes.
+0. Armar el índice: `CONTACT=<contacto> python3 -m tools.build_index` (una consulta a la vez, con pausas; si se corta, repetir el comando y continúa). Renovarlo cada mes.
 1. Con `APIFY_TOKEN` en el entorno, `python3 -m tools.deploy` sube el Actor como privado, lo construye y corre `tests/benchmark.csv`.
 2. Publicar solo si de los encontrados al menos 95 % son correctos. Anotar aquí aciertos, errores, no encontrados, tiempo y costo.
 3. Precio: evento `website-found`, US$0.001 por sitio encontrado; no encontrado, gratis. Mantenerlo solo si el cómputo cuesta menos de 25 % del ingreso.
