@@ -64,7 +64,7 @@ class Api:
 @dataclass
 class Page:
     """Resultado de visitar una página de inicio."""
-    state: str            # ok, blocked, dead, parked
+    state: str            # ok, blocked, unreachable (existe pero no contestó), dead, parked
     url: str = ""
     title: str = ""       # título y nombre del sitio
     text: str = ""
@@ -181,10 +181,14 @@ class Site:
             if not await self._allowed(url):
                 return Page("blocked", url)
             status, final, body = await self._read(url)
-        except (httpx.HTTPError, httpx.InvalidURL, LookupError, ValueError):
+        except httpx.HTTPError:   # corte o espera agotada; si el dominio ya no existe, está muerto
+            return Page("unreachable" if await self.public(urlsplit(url).hostname) else "dead", url)
+        except (httpx.InvalidURL, LookupError, ValueError):
             return Page("dead", url)
         if status in (401, 403, 405, 406, 429, 503):
             return Page("blocked", url)
+        if status >= 500:
+            return Page("unreachable", url)
         if status != 200:
             return Page("dead", url)
         title, text = extract(body)

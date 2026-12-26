@@ -183,6 +183,23 @@ class Find(unittest.TestCase):
             self.assertFalse(find(fake, "Clip", "MX").found)
             self.assertTrue(find(fake, "Clip", "JP").found)
 
+    def test_redirect_to_visitor_country_keeps_listed_site(self):
+        sites = {"flixbus.com": {"status": 302, "headers": {"location": "https://flix.com.mx/"}},
+                 "flix.com.mx": page("FlixBus")}
+        for country in ("DE", None):
+            r = find(Fake(sites, [("Q1", "FlixBus", "DE", "https://flixbus.com/")]), "FlixBus", country)
+            self.assertEqual((r.domain, r.website), ("flixbus.com", "https://flixbus.com/"))
+
+    def test_unreachable_site(self):
+        sites = {"kesko.fi": {"status": 502}}
+        r = find(Fake(sites, [("Q1", "Kesko", "FI", "https://kesko.fi/")]), "Kesko", "FI")
+        self.assertEqual((r.domain, r.confidence, r.flags), ("kesko.fi", 65, ["site-unreachable"]))
+        self.assertFalse(find(Fake(sites, [("Q1", "Other", "FI", "https://kesko.fi/")]), "Other", "FI").found)
+
+    def test_subsidiary_country_on_global_domain(self):
+        r = find(Fake({"dyson.com": page("Dyson")}, [("Q1", "Dyson", "SG", "https://dyson.com/")]), "Dyson", "GB")
+        self.assertEqual((r.domain, r.confidence, r.flags), ("dyson.com", 62, ["listed-in-other-country"]))
+
     def test_redirect_inside_same_domain_keeps_main_site(self):
         sites = {"www.pizza.no": {"status": 302, "headers": {"location": "https://order.pizza.no/"}},
                  "order.pizza.no": page("Pizza")}

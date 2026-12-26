@@ -68,6 +68,8 @@ def grade(name: str, country: str | None, candidate: Candidate, page: Page) -> t
     if page.state in ("dead", "parked"):
         return 0, []
     trusted = candidate.source in TRUSTED
+    if page.state == "unreachable" and not trusted:
+        return 0, []
     if candidate.source == GLOBAL:   # puede ser otra empresa: exige el nombre en el título
         same = in_text(name, page.title) and not (country and candidate.country and candidate.country != country)
         return (82, ["domain-matches-name", "name-in-title"]) if same else (0, [])
@@ -84,17 +86,21 @@ def grade(name: str, country: str | None, candidate: Candidate, page: Page) -> t
         in_domain = "".join(core(name)) in domain_of(candidate.url).replace("-", "")
         if in_domain:
             evidence.append("domain-matches-name")
-        if in_title or in_body:
+        if page.state == "unreachable":   # sin ver la página solo se acepta si el dominio lleva el nombre
+            points = 65 if in_domain else 40
+        elif in_title or in_body:
             points = 92 if in_title else 88
         elif in_domain:
             points = 80
         else:  # una página con bastante texto que no menciona a la empresa es mala señal
             points = 50 if page.state == "ok" and len(page.text) > 500 else 70
         points -= round((1 - candidate.score) * 100)
-        # Homónimo de otro país; si la fuente no dice el país, lo delata la terminación del sitio
-        other = candidate.country != country if candidate.country else is_foreign(domain_of(candidate.url), country)
-        if country and other:
+        # Homónimo de otro país: lo delata la terminación del sitio. En un .com pesa menos, porque la fuente
+        # suele anotar la sede de una filial (Dyson en Singapur)
+        if country and is_foreign(domain_of(candidate.url), country):
             points -= 45
+        elif country and candidate.country and candidate.country != country:
+            points -= 30
     else:
         # Un nombre de una sola palabra se repite mucho: el dominio y el título no bastan
         long_name = len(core(name)) >= 2 or len(tokens(name)) >= 2 and in_text_full(name, page)
@@ -148,7 +154,10 @@ class Finder:
                 page = await self.site.visit(candidate.url)
                 points, evidence = grade(name, country, candidate, page)
                 final = domain_of(page.url) if page.state == "ok" else domain
-                if registrable(final) == registrable(domain):   # otra versión del mismo sitio: se deja la original
+                # Otra versión del mismo sitio, o la del país desde donde corre el programa: se deja la original
+                home = country or candidate.country
+                if registrable(final) == registrable(domain) or candidate.source in (*TRUSTED, GLOBAL) \
+                        and is_foreign(final, home) and not is_foreign(domain, home):
                     page.url, final = candidate.url, domain
                 seen[domain] = seen[final] = points
                 if points and (best is None or points > best[0]):
@@ -179,5 +188,7 @@ class Finder:
         result.website = page.url if page.state == "ok" else candidate.url
         result.source, result.matchedName = candidate.source, candidate.name
         result.registryId, result.sourceUrl = candidate.registry_id, candidate.source_url or None
-        result.flags += candidate.flags + (["site-blocks-checks"] if page.state == "blocked" else [])
+        result.flags += candidate.flags + {"blocked": ["site-blocks-checks"], "unreachable": ["site-unreachable"]}.get(page.state, [])
+        if country and candidate.country and candidate.country != country:
+            result.flags.append("listed-in-other-country")
         return result

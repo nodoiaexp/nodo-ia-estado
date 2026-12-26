@@ -51,7 +51,7 @@ One row per company. This is an illustration of the format:
 | 70 to 75 | Listed in open data without further confirmation, or a domain guess whose title carries the full name |
 | Below 60 | Reported as not found, with the candidate under `alternatives` |
 
-Flags to watch: `ambiguous-name` (several companies share the name), `site-blocks-checks`, `bankrupt`, `winding-up`, `low-confidence`, `brreg-unavailable`, `prh-unavailable`.
+Flags to watch: `ambiguous-name` (several companies share the name), `site-blocks-checks`, `site-unreachable` (listed in open data, but the site did not answer), `listed-in-other-country`, `bankrupt`, `winding-up`, `low-confidence`, `brreg-unavailable`, `prh-unavailable`.
 
 When a company has several sites, the main global domain is preferred over country versions and subdomains.
 
