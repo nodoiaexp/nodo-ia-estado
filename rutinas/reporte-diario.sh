@@ -83,3 +83,4 @@ touch "$MARCA"                                        # hoy ya no se repite
 ) 9> "$EST/sesion.lock"
 find "$EST" -maxdepth 1 -name 'reporte-*' -mtime +7 -delete   # limpia marcas viejas
 log "reporte $HOY: ${#AVISOS[@]} alertas"
+"$RUT/apify.sh" || log "apify.sh terminó con error"     # herramienta publicada: avisa solo si hay algo que saber

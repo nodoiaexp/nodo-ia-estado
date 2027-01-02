@@ -1,0 +1,39 @@
+{
+  "title": "Company Website Finder",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "companies": {
+      "title": "Company names",
+      "type": "array",
+      "description": "One company per line. Add a country code after a pipe to avoid namesakes, for example: Marimekko | FI",
+      "editor": "stringList",
+      "items": { "type": "string" },
+      "prefill": ["Marimekko | FI", "Equinor ASA | NO", "Siemens | DE"]
+    },
+    "country": {
+      "title": "Default country code",
+      "type": "string",
+      "description": "Two-letter ISO code used for names that carry no country of their own.",
+      "editor": "textfield",
+      "pattern": "^([A-Za-z]{2})?$"
+    },
+    "minConfidence": {
+      "title": "Minimum confidence (percent)",
+      "type": "integer",
+      "description": "Matches below this value are reported as not found and are not charged.",
+      "default": 60,
+      "minimum": 50,
+      "maximum": 95
+    },
+    "maxCompanies": {
+      "title": "Maximum companies",
+      "type": "integer",
+      "description": "Safety limit for one run.",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 10000
+    }
+  },
+  "required": ["companies"]
+}

@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Company websites",
+  "description": "One row per company, found or not.",
+  "properties": {
+    "websites": {
+      "type": "string",
+      "title": "Websites",
+      "description": "Website, confidence and evidence for each company",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}
